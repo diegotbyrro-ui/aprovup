@@ -438,9 +438,7 @@ export async function GET(
           tokenPayload
             .refresh_token
         )
-      : existing
-          ?.encryptedRefreshToken ||
-        null;
+      : (existing?.accountId === channel.id ? existing.encryptedRefreshToken : null);
 
 
   await prisma
@@ -498,13 +496,7 @@ export async function GET(
           ),
 
         scopes:
-          tokenPayload.scope ||
-          [
-            'https://www.googleapis.com/auth/youtube.readonly',
-            'https://www.googleapis.com/auth/youtube.upload',
-          ].join(
-            ' '
-          ),
+          tokenPayload.scope || null,
 
         status:
           'ATIVO',
@@ -563,9 +555,7 @@ export async function GET(
           ),
 
         scopes:
-          tokenPayload.scope ||
-          existing?.scopes ||
-          null,
+          tokenPayload.scope || null,
 
         status:
           'ATIVO',

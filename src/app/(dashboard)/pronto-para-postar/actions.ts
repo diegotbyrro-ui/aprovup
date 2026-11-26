@@ -589,6 +589,26 @@ export async function updateSocialPlatformSelection(
         });
 
 
+    // R12: no YouTube, selecao nao pode sobrescrever um claim de upload concorrente.
+    if (platform === "YOUTUBE") {
+        if (existing && existing.selected === selected) {
+            return { ok: true, platform, selected: existing.selected, status: existing.status };
+        }
+        const status = selected ? "SELECIONADO" : "NAO_SELECIONADO";
+        if (existing) {
+            const updated = await prisma.socialPublication.updateMany({
+                where: { id: existing.id, platform: "YOUTUBE", externalId: null,
+                    status: { in: ["SELECIONADO", "NAO_SELECIONADO", "PRONTO"] } },
+                data: { selected, status, lastError: null, errorAlertedAt: null },
+            });
+            if (updated.count !== 1) throw new Error("O YouTube já possui um envio iniciado. Consulte o status.");
+        } else {
+            await prisma.socialPublication.create({ data: { contentId, platform, selected, status } });
+        }
+        revalidatePath("/pronto-para-postar");
+        return { ok: true, platform, selected, status };
+    }
+
     if (
         existing &&
         [

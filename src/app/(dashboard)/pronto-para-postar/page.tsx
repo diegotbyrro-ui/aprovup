@@ -12,6 +12,7 @@ import { InstagramScheduleControl } from '@/components/instagram/InstagramSchedu
 import { ReadyPostComposer } from '@/components/content/ReadyPostComposer';
 import { SocialAnalyticsNavigation } from '@/components/social/SocialAnalyticsNavigation';
 import { TikTokProductionPublishPanel } from '@/components/tiktok/TikTokProductionPublishPanel';
+import { YouTubeProductionPublishPanel } from '@/components/youtube/YouTubeProductionPublishPanel';
 
 import {
     MultiPlatformSelector,
@@ -765,6 +766,12 @@ export default async function ProntoParaPostarPage({
     <TikTokProductionPublishPanel contentId={content.id} clientId={content.clientId}
       caption={content.caption || ''} videoUrl={content.finalMediaUrl || ''}
       initialStatus={content.socialPublications.find(p => p.platform === 'TIKTOK')?.status || 'SELECIONADO'} />
+  ) : null}
+
+                                                        {content.socialPublications.some(p => p.platform === 'YOUTUBE' && p.selected) ? (
+    <YouTubeProductionPublishPanel contentId={content.id} clientId={content.clientId}
+      initialTitle={content.title || ''} caption={content.caption || ''}
+      initialStatus={content.socialPublications.find(p => p.platform === 'YOUTUBE')?.status || 'SELECIONADO'} />
   ) : null}
 
                                                         {instagramSelected ? (
