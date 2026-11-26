@@ -269,7 +269,9 @@ export function tiktokOauthConfig() {
     ready:
       Boolean(
         clientKey &&
-        clientSecret
+        clientSecret &&
+        (!process.env.TIKTOK_SANDBOX_CLIENT_KEY ||
+         clientKey !== String(process.env.TIKTOK_SANDBOX_CLIENT_KEY).trim())
       ),
   };
 }

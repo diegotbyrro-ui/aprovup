@@ -251,66 +251,25 @@ export default async function ProntoParaPostarPage({
     return (
         <div className="space-y-6">
             <SocialAnalyticsNavigation clientId={selectedClient} />
-            <section className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 p-8 shadow-sm">
-                <div className="absolute -right-10 -top-10 h-52 w-52 rounded-full bg-emerald-500/20 blur-3xl"></div>
-                <div className="absolute bottom-0 left-1/3 h-52 w-52 rounded-full bg-blue-500/20 blur-3xl"></div>
-
-                <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-                    <div>
-                        <Link
-                            href="/clientes"
-                            className="mb-3 inline-block text-sm text-blue-200 hover:underline"
-                        >
-                            &larr; Voltar para Dashboard
-                        </Link>
-
-                        <p className="text-sm font-bold uppercase tracking-wider text-emerald-300">
-                            Central de publicação
-                        </p>
-
-                        <h1 className="mt-2 text-4xl font-bold tracking-tight text-white">
-                            Pronto para Postar
-                        </h1>
-
-                        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
-                            Tudo que a Social Media precisa para publicar: material final, legenda, conta conectada, publicação imediata ou agendada.
-                        </p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-                        <Link
-                            href={
-                                `/configuracoes/integracoes/redes-sociais?cliente=${encodeURIComponent(selectedClient)}`
-                            }
-                            className="rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-2 text-sm font-bold text-emerald-200 hover:bg-emerald-400/20"
-                        >
-                            Conexões sociais
-                        </Link>
-
-                        <Link
-                            href="/entregas-semana"
-                            className="rounded-xl bg-white px-4 py-2 text-sm font-bold text-slate-900 hover:bg-slate-100"
-                        >
-                            Entregas
-                        </Link>
-
-                        <Link
-                            href="/conteudos/kanban"
-                            className="rounded-xl border border-white/20 px-4 py-2 text-sm font-bold text-white hover:bg-white/10"
-                        >
-                            Produção Geral
-                        </Link>
-
-                        <Link
-                            href="/conteudos/novo"
-                            className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700"
-                        >
-                            Novo Conteúdo
-                        </Link>
-                    </div>
-                </div>
-            </section>
-
+            <section className="rounded-2xl border border-slate-200 bg-white px-5 py-5 shadow-sm sm:px-6">
+ <div className="flex flex-wrap items-center justify-between gap-3">
+   <div>
+     <p className="text-[10px] font-black uppercase tracking-[0.16em] text-indigo-600">Central de publicação</p>
+     <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">Pronto para Postar</h1>
+     <p className="mt-1 text-sm text-slate-500">Revise o conteúdo, selecione as redes e publique.</p>
+   </div>
+   <div className="flex flex-wrap gap-2">
+      <details className="relative"><summary className="cursor-pointer list-none rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700">Configurações ▾</summary>
+        <div className="absolute right-0 z-20 mt-2 flex min-w-44 flex-col rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+          <Link href={'/clientes/' + encodeURIComponent(selectedClient) + '/tiktok'} className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Conectar TikTok</Link>
+          <Link href={'/clientes/' + encodeURIComponent(selectedClient) + '/youtube'} className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Conectar YouTube</Link>
+          <Link href="/conteudos/kanban" className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Produção geral</Link>
+        </div>
+      </details>
+      <Link href="/conteudos/novo" className="rounded-lg bg-slate-950 px-4 py-2 text-xs font-bold text-white">+ Novo conteúdo</Link>
+   </div>
+ </div>
+</section>
             <section className="grid grid-cols-2 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1 shadow-sm">
                 <Link
                     href={
@@ -331,127 +290,22 @@ export default async function ProntoParaPostarPage({
                 </Link>
             </section>
 
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-                    <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                            Filtros
-                        </p>
-
-                        <h2 className="mt-1 text-lg font-bold text-slate-900">
-                            Filtrar publicações
-                        </h2>
-
-                        <p className="mt-1 text-sm text-slate-500">
-                            Veja todos os conteúdos prontos para postar ou filtre por cliente.
-                        </p>
-                    </div>
-
-                    <Link
-                        href="/clientes"
-                        className="w-fit rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-600 hover:bg-slate-100"
-                    >
-                        Trocar cliente
-                    </Link>
-                </div>
-
-                <form
-                    action="/pronto-para-postar"
-                    method="GET"
-                    className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-4"
-                >
-                    <div className="lg:col-span-3">
-                        <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-400">
-                            Cliente
-                        </label>
-
-                        <select
-                            name="cliente"
-                            defaultValue={selectedClient}
-                            className="w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                        >
-                            {clients.map((client) => (
-                                <option key={client.id} value={client.id}>
-                                    {client.name}
-                                </option>
-                            ))}
-                        </select>
-                    </div>
-
-                    <div className="flex items-end">
-                        <button
-                            type="submit"
-                            className="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800"
-                        >
-                            Trocar cliente
-                        </button>
-                    </div>
-                </form>
-
-                {hasActiveFilters && (
-                    <div className="mt-4 rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-sm text-emerald-700">
-                        Exibindo conteúdos prontos para postar filtrados por{' '}
-                        <strong>Cliente: {selectedClientName}</strong>.
-                    </div>
-                )}
-            </section>
-
-            <section className="grid grid-cols-1 gap-4 md:grid-cols-5">
-                <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                    <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                        Total Pronto
-                    </p>
-
-                    <p className="mt-2 text-3xl font-bold text-slate-900">
-                        {contents.length}
-                    </p>
-                </div>
-
-                <div className="rounded-xl border border-red-200 bg-red-50 p-4 shadow-sm">
-                    <p className="text-xs font-bold uppercase tracking-wider text-red-500">
-                        Atrasados
-                    </p>
-
-                    <p className="mt-2 text-3xl font-bold text-red-700">
-                        {lateContents.length}
-                    </p>
-                </div>
-
-                <div className="rounded-xl border border-red-100 bg-white p-4 shadow-sm">
-                    <p className="text-xs font-bold uppercase tracking-wider text-red-400">
-                        Urgentes
-                    </p>
-
-                    <p className="mt-2 text-3xl font-bold text-red-700">
-                        {urgentContents.length}
-                    </p>
-                </div>
-
-                <div className="rounded-xl border border-blue-100 bg-blue-50 p-4 shadow-sm">
-                    <p className="text-xs font-bold uppercase tracking-wider text-blue-500">
-                        Design
-                    </p>
-
-                    <p className="mt-2 text-3xl font-bold text-blue-700">
-                        {designContents.length}
-                    </p>
-                </div>
-
-                <div className="rounded-xl border border-indigo-100 bg-white p-4 shadow-sm">
-                    <p className="text-xs font-bold uppercase tracking-wider text-indigo-400">
-                        Filmmaker
-                    </p>
-
-                    <p className="mt-2 text-3xl font-bold text-indigo-700">
-                        {filmmakerContents.length}
-                    </p>
-
-                    <p className="mt-1 text-xs text-slate-500">
-                        Alta prioridade: {highPriorityContents.length}
-                    </p>
-                </div>
-            </section>
-
+            <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+  <form action="/pronto-para-postar" method="GET" className="flex flex-col gap-3 sm:flex-row sm:items-end">
+   <label className="min-w-0 flex-1 text-xs font-semibold text-slate-600">Cliente
+    <select name="cliente" defaultValue={selectedClient} className="mt-1 block h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-900">
+      {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
+    </select>
+   </label>
+   <button type="submit" className="h-10 rounded-lg bg-slate-950 px-5 text-xs font-bold text-white">Aplicar</button>
+  </form>
+ </section>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1 text-xs font-semibold text-slate-500">
+    <span><strong className="text-slate-900">{contents.length}</strong> prontos</span>
+    <span className="text-red-600"><strong>{lateContents.length}</strong> com data vencida</span>
+    <span>{urgentContents.length} urgentes</span>
+    <span className="ml-auto">{selectedClientName}</span>
+ </div>
             {contents.length === 0 ? (
                 <section className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
                     <h2 className="text-lg font-bold text-slate-900">
@@ -686,20 +540,21 @@ export default async function ProntoParaPostarPage({
                                                                     : undefined;
 
                                         return (
-                                            <div
-                                                key={content.id}
-                                                className={`p-5 ${late
-                                                        ? 'bg-red-50'
-                                                        : priority === 'URGENTE'
-                                                            ? 'bg-red-50'
-                                                            : priority === 'ALTA'
-                                                                ? 'bg-orange-50'
-                                                                : 'bg-white'
-                                                    }`}
-                                            >
-                                                <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+                                            <details key={content.id} className="group border-b border-slate-100 bg-white last:border-b-0 open:bg-slate-50/40">
+  <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 hover:bg-slate-50">
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-100 text-[10px] font-black text-slate-500">
+       {previewImageUrl ? <img src={previewImageUrl} alt="" className="h-full w-full object-cover" /> : isVideoMedia ? 'VÍDEO' : 'ARTE'}
+    </div>
+    <div className="min-w-0 flex-1"><h3 className="truncate text-sm font-bold text-slate-950">{content.title}</h3>
+      <p className="mt-1 truncate text-xs text-slate-500">{content.client?.name || 'Cliente'} · {content.format || 'Publicação'} · {formatShortDate(content.plannedDate)}</p>
+    </div>
+    {late ? <span className="hidden rounded-md bg-red-50 px-2 py-1 text-[10px] font-bold text-red-700 sm:inline">Vencido</span> : null}
+    <span className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[11px] font-bold text-slate-900 group-open:bg-slate-950 group-open:text-white">Preparar ▾</span>
+  </summary>
+  <div className="border-t border-slate-100 p-5">
+    <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
                                                     <div className="space-y-4">
-                                                        <div>
+                                                        <div className="hidden">
                                                             <div className="flex flex-wrap items-center gap-2">
                                                                 <Link
                                                                     href={`/conteudos/${content.id}`}
@@ -907,232 +762,48 @@ export default async function ProntoParaPostarPage({
                                                         />
 
                                                         {socialUser.role === 'DIRECTOR' && selectedClientName.trim().toLowerCase() === 'level up' ? (
-                                                            <TikTokSandboxPublishPanel
-                                                                contentId={content.id}
-                                                                selected={Boolean(content.socialPublications.find(p => p.platform === 'TIKTOK' && p.selected))}
-                                                                hasVideo={Boolean(content.finalMediaUrl && isVideoMedia)}
-                                                                initialCaption={content.caption || ''}
-                                                                videoUrl={content.finalMediaUrl || ''}
-                                                            />
-                                                        ) : null}
+    <details className="rounded-xl border border-slate-200 bg-white p-3">
+      <summary className="cursor-pointer text-xs font-bold text-slate-700">Testes privados do TikTok ▾</summary>
+      <div className="mt-3"><TikTokSandboxPublishPanel
+        contentId={content.id}
+        selected={Boolean(content.socialPublications.find(p => p.platform === 'TIKTOK' && p.selected))}
+        hasVideo={Boolean(content.finalMediaUrl && isVideoMedia)}
+        initialCaption={content.caption || ''}
+        videoUrl={content.finalMediaUrl || ''}
+      /></div>
+    </details>
+  ) : null}
 
-                                                        <div className="rounded-xl border border-pink-100 bg-gradient-to-br from-pink-50 to-violet-50 p-4">
+                                                        <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div><p className="text-sm font-black text-slate-950">Instagram</p>
+           <p className="mt-0.5 text-[11px] text-slate-500">{instagramConnection?.username ? '@' + instagramConnection.username : 'Conecte uma conta para publicar'}</p>
+        </div>
+        <span className={instagramConnection ? 'text-[10px] font-bold text-emerald-700' : 'text-[10px] font-bold text-amber-700'}>{instagramConnection ? 'Conectado' : 'Pendente'}</span>
+      </div>
+      <div className="mt-3 grid gap-2">
+        <InstagramPublishButton contentId={content.id} enabled={canPublishInstagram} disabledReason={publishDisabledReason} scheduled={publicationStatus === 'AGENDADO'} />
+        <InstagramScheduleControl contentId={content.id} enabled={canPublishInstagram} disabledReason={publishDisabledReason} scheduledFor={content.instagramPublication?.scheduledFor?.toISOString() || null} publicationStatus={publicationStatus} />
+      </div>
+      <p className="mt-2 text-[10px] text-slate-500">{instagramReady ? (hasCaption ? 'Material e legenda prontos.' : 'Material pronto. Legenda opcional.') : publishDisabledReason || 'Confira o material e a conexão.'}</p>
+   </div>
 
-                                                            <div className="flex items-start justify-between gap-3">
-
-                                                                <div>
-
-                                                                    <p className="text-[10px] font-black uppercase tracking-wider text-pink-500">
-                                                                        Publicação Instagram
-                                                                    </p>
-
-                                                                    <p className="mt-1 text-sm font-bold text-slate-900">
-                                                                        {
-                                                                            instagramConnection
-                                                                                ?.username
-                                                                                ? '@' +
-                                                                                  instagramConnection.username
-                                                                                : 'Conta não conectada'
-                                                                        }
-                                                                    </p>
-
-                                                                </div>
-
-
-                                                                <span
-                                                                    className={
-                                                                        instagramConnection
-                                                                            ? 'rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-[10px] font-bold text-emerald-700'
-                                                                            : 'rounded-full border border-amber-200 bg-white px-2.5 py-1 text-[10px] font-bold text-amber-700'
-                                                                    }
-                                                                >
-                                                                    {
-                                                                        instagramConnection
-                                                                            ? '● Conectado'
-                                                                            : 'Pendente'
-                                                                    }
-                                                                </span>
-
-                                                            </div>
-
-
-                                                            <div className="mt-4 grid grid-cols-2 gap-2">
-
-                                                                <div className="rounded-lg bg-white p-3">
-
-                                                                    <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
-                                                                        Material final
-                                                                    </p>
-
-                                                                    <p
-                                                                        className={
-                                                                            hasFinalMedia
-                                                                                ? 'mt-1 text-xs font-bold text-emerald-700'
-                                                                                : 'mt-1 text-xs font-bold text-red-600'
-                                                                        }
-                                                                    >
-                                                                        {
-                                                                            hasFinalMedia
-                                                                                ? '✓ Pronto'
-                                                                                : '✕ Ausente'
-                                                                        }
-                                                                    </p>
-
-                                                                </div>
-
-
-                                                                <div className="rounded-lg bg-white p-3">
-
-                                                                    <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
-                                                                        Legenda
-                                                                    </p>
-
-                                                                    <p
-                                                                        className={
-                                                                            hasCaption
-                                                                                ? 'mt-1 text-xs font-bold text-emerald-700'
-                                                                                : 'mt-1 text-xs font-bold text-amber-700'
-                                                                        }
-                                                                    >
-                                                                        {
-                                                                            hasCaption
-                                                                                ? '✓ Pronta'
-                                                                                : 'Sem legenda'
-                                                                        }
-                                                                    </p>
-
-                                                                </div>
-
-                                                            </div>
-
-
-                                                            {
-                                                                publicationStatus !==
-                                                                'NAO_PREPARADO'
-                                                                    ? (
-                                                                        <div className="mt-3 rounded-lg border border-white bg-white/80 px-3 py-2">
-
-                                                                            <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
-                                                                                Situação
-                                                                            </p>
-
-                                                                            <p className="mt-1 text-xs font-black text-slate-700">
-                                                                                {
-                                                                                    publicationStatus
-                                                                                }
-                                                                            </p>
-
-                                                                        </div>
-                                                                    )
-                                                                    : null
-                                                            }
-<div className="mt-4 grid grid-cols-1 gap-2">
-
-                                                                <InstagramPublishButton
-                                                                    contentId={
-                                                                        content.id
-                                                                    }
-                                                                    enabled={
-                                                                        canPublishInstagram
-                                                                    }
-                                                                    disabledReason={
-                                                                        publishDisabledReason
-                                                                    }
-                                                                  scheduled={
-    publicationStatus ===
-    'AGENDADO'
-  }
-/>
-
-                                                        <InstagramScheduleControl
-                                                            contentId={
-                                                                content.id
-                                                            }
-                                                            enabled={
-                                                                canPublishInstagram
-                                                            }
-                                                            disabledReason={
-                                                                publishDisabledReason
-                                                            }
-                                                            scheduledFor={
-                                                                content.instagramPublication
-                                                                    ?.scheduledFor
-                                                                    ?.toISOString() ||
-                                                                null
-                                                            }
-                                                            publicationStatus={
-                                                                publicationStatus
-                                                            }
-                                                        />
-
-
-
-                                                            </div>
-
-
-                                                            {
-                                                                instagramReady
-                                                                    ? (
-                                                                        <p className="mt-3 text-[10px] leading-relaxed text-emerald-700">
-                                                                            Pronto para integrar com a publicação automática da Meta.
-                                                                        </p>
-                                                                    )
-                                                                    : (
-                                                                        <p className="mt-3 text-[10px] leading-relaxed text-amber-700">
-                                                                            Para publicar automaticamente, precisamos do Instagram conectado e do material final.
-                                                                        </p>
-                                                                    )
-                                                            }
-
-                                                        </div>
-
-
-                                                        <div>
-
-                                                            <div className="flex items-center justify-between gap-3">
-                                                                <p className="text-sm font-black text-slate-900">
-                                                                    Ações rápidas
-                                                                </p>
-
-                                                                <span className="rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-black text-emerald-700">
-                                                                    Pronto para publicar
-                                                                </span>
-                                                            </div>
-
-                                                        <div className="mt-3 space-y-2">
-
-                                                            <Link
-                                                                href={`/conteudos/${content.id}`}
-                                                                className="block rounded-md border border-slate-200 bg-white px-3 py-2 text-center text-xs font-bold text-slate-600 hover:bg-slate-100"
-                                                            >
-                                                                Abrir conteúdo
-                                                            </Link>
-
-                                                            {content.clientId && (
-                                                                <Link
-                                                                    href={`/clientes/${content.clientId}/visao`}
-                                                                    className="block rounded-md border border-slate-200 bg-white px-3 py-2 text-center text-xs font-bold text-slate-600 hover:bg-slate-100"
-                                                                >
-                                                                    Visão do cliente
-                                                                </Link>
-                                                            )}
-
-                                                            <form action={publishAction}>
-                                                                <button
-                                                                    type="submit"
-                                                                    className="w-full rounded-md bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700"
-                                                                >
-                                                                    Marcar como publicado
-                                                                </button>
-                                                            </form>
-                                                        </div>
-
-                                                        </div>
+                                                        <details className="rounded-xl border border-slate-200 bg-white p-3">
+       <summary className="cursor-pointer text-xs font-bold text-slate-700">Mais opções ▾</summary>
+       <div className="mt-3 grid gap-2">
+          <Link href={'/conteudos/' + content.id} className="rounded-lg border border-slate-200 px-3 py-2 text-center text-xs font-bold text-slate-700">Abrir conteúdo</Link>
+          <Link href={'/clientes/' + content.clientId + '/visao'} className="rounded-lg border border-slate-200 px-3 py-2 text-center text-xs font-bold text-slate-700">Visão do cliente</Link>
+          <form action={publishAction}>
+              <button type="submit" className="w-full rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700">Marcar como publicado</button>
+          </form>
+       </div>
+   </details>
                                                     </aside>
-                                                </div>
-                                            </div>
-                                        );
-                                    })}
+    </div>
+  </div>
+</details>
+);
+})}
                                 </div>
                             </div>
                         );

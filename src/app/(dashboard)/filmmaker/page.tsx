@@ -49,6 +49,7 @@ import {
 
 import { ProductionDeadlineFilter } from "@/components/kanban/ProductionDeadlineFilter";
 import { ProductionOverdueList } from "@/components/kanban/ProductionOverdueList";
+import { isProductionOverdue } from "@/lib/productionCompletionR8";
 import { filterProductionByDay } from "@/lib/productionDayFilter";
 
 import {
@@ -479,83 +480,8 @@ function isLate(
   content:
     FilmmakerContentItem
 ) {
-  const deadline =
-    content.productionDeadline ||
-    content.plannedDate;
-
-  if (
-    [
-      "FILMMAKER_ANALISE",
-      "ENVIADO_CLIENTE",
-      "ALTERACAO_SOLICITADA",
-    ].includes(
-      String(
-        content.status
-      )
-    )
-  ) {
-    return false;
-  }
-
-  if (
-    !deadline
-  ) {
-    return false;
-  }
-
-  if (
-    [
-      "PRONTO_PARA_POSTAR",
-      "PUBLICADO",
-      "PUBLICADO_MANUALMENTE",
-    ].includes(
-      String(
-        content.status
-      )
-    )
-  ) {
-    return false;
-  }
-
-  if (
-    content.productionDeadline
-  ) {
-    return (
-      new Date(
-        content.productionDeadline
-      ).getTime() <
-      Date.now()
-    );
-  }
-
-
-  const today =
-    new Date();
-
-  today.setHours(
-    0,
-    0,
-    0,
-    0
-  );
-
-
-  const date =
-    new Date(
-      deadline
-    );
-
-  date.setHours(
-    0,
-    0,
-    0,
-    0
-  );
-
-
-  return date < today;
+  return isProductionOverdue(content);
 }
-
 
 function getColumnDescription(
   statusKey:
@@ -1567,6 +1493,10 @@ export default async function FilmmakerPage({
       include: {
         client:
           true,
+
+        instagramPublication: { select: { status: true } },
+        instagramStoryPublication: { select: { status: true } },
+        socialPublications: { select: { status: true, selected: true } },
 
         comments: {
           orderBy: {

@@ -38,6 +38,7 @@ import {
 
 import { ProductionDeadlineFilter } from "@/components/kanban/ProductionDeadlineFilter";
 import { ProductionOverdueList } from "@/components/kanban/ProductionOverdueList";
+import { isProductionOverdue } from "@/lib/productionCompletionR8";
 import { filterProductionByDay } from "@/lib/productionDayFilter";
 
 import {
@@ -467,49 +468,8 @@ function isLate(
   content:
     DesignContentItem
 ) {
-  const deadline =
-    content.productionDeadline ||
-    content.plannedDate;
-
-  /*
-   * FORA DO PRAZO mede atraso de producao.
-   *
-   * Conteudos que ja chegaram a Analise nao devem
-   * continuar sendo contabilizados como atraso do Design,
-   * mesmo que a Social Media ainda nao tenha marcado
-   * que foram publicados.
-   *
-   * A Analise atualmente contempla:
-   * - DESIGN_ANALISE
-   * - ENVIADO_CLIENTE
-   * - ALTERACAO_SOLICITADA
-   * - PRONTO_PARA_POSTAR
-   *
-   * Publicados tambem ficam fora da contagem.
-   */
-  const nonLateStatuses = [
-    "DESIGN_ANALISE",
-    "ENVIADO_CLIENTE",
-    "ALTERACAO_SOLICITADA",
-    "PRONTO_PARA_POSTAR",
-    "PUBLICADO",
-    "PUBLICADO_MANUALMENTE",
-  ];
-
-  return Boolean(
-    deadline &&
-    new Date(
-      deadline
-    ) <
-      new Date() &&
-    !nonLateStatuses.includes(
-      String(
-        content.status
-      )
-    )
-  );
+  return isProductionOverdue(content);
 }
-
 
 function getColumnDescription(
   statusKey:
@@ -2598,6 +2558,10 @@ export default async function DesignPage({
       include: {
         client:
           true,
+
+        instagramPublication: { select: { status: true } },
+        instagramStoryPublication: { select: { status: true } },
+        socialPublications: { select: { status: true, selected: true } },
 
         comments: {
           where: {

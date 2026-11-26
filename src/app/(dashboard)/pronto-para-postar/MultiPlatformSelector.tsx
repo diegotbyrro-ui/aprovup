@@ -378,7 +378,7 @@ export function MultiPlatformSelector({
 
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+    <section className="rounded-xl border border-slate-200 bg-white p-3">
 
       <div className="flex items-start justify-between gap-3">
 
@@ -393,7 +393,7 @@ export function MultiPlatformSelector({
           </p>
 
           <p className="mt-1 text-[10px] leading-relaxed text-slate-500">
-            Marque uma ou mais redes. Somente as selecionadas receberão este conteúdo.
+            Selecione o destino. O envio depende da conexão e das permissões aprovadas.
           </p>
 
         </div>
@@ -412,7 +412,7 @@ export function MultiPlatformSelector({
       </div>
 
 
-      <div className="mt-4 grid grid-cols-1 gap-2">
+      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3 xl:grid-cols-1">
 
         {
           platforms.map(
