@@ -25,9 +25,9 @@ test('R9: mantem os controles reais de publicacao e agendamento do Instagram', (
  assert.match(page, /<InstagramScheduleControl/);
  assert.match(page, /Mais opções/);
 });
-test('R9: testes privados do TikTok ficam recolhidos e identificados', () => {
- assert.match(page, /Testes privados do TikTok/);
- assert.match(page, /<TikTokSandboxPublishPanel/);
+test('R9/R10: central de producao nao exibe o painel Sandbox', () => {
+ assert.doesNotMatch(page, /Testes privados do TikTok|TikTokSandboxPublishPanel/);
+ assert.match(page, /<TikTokProductionPublishPanel/);
 });
 test('R9: publico nao recebe botao de publicar no TikTok sem fluxo aprovado', () => {
  assert.doesNotMatch(page, /Publicar agora no TikTok|Publicar no YouTube agora/);

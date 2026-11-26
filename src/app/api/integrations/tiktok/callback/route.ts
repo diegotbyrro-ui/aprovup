@@ -527,7 +527,7 @@ export async function GET(
 
         scopes:
           tokenPayload.scope ||
-          'user.info.basic,video.publish',
+          null,
 
         status:
           'ATIVO',
@@ -587,7 +587,6 @@ export async function GET(
 
         scopes:
           tokenPayload.scope ||
-          existing?.scopes ||
           null,
 
         status:

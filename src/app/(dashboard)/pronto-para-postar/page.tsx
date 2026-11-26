@@ -11,7 +11,7 @@ import { InstagramPublishButton } from '@/components/instagram/InstagramPublishB
 import { InstagramScheduleControl } from '@/components/instagram/InstagramScheduleControl';
 import { ReadyPostComposer } from '@/components/content/ReadyPostComposer';
 import { SocialAnalyticsNavigation } from '@/components/social/SocialAnalyticsNavigation';
-import { TikTokSandboxPublishPanel } from '@/components/tiktok/TikTokSandboxPublishPanel';
+import { TikTokProductionPublishPanel } from '@/components/tiktok/TikTokProductionPublishPanel';
 
 import {
     MultiPlatformSelector,
@@ -761,20 +761,14 @@ export default async function ProntoParaPostarPage({
                                                             }
                                                         />
 
-                                                        {socialUser.role === 'DIRECTOR' && selectedClientName.trim().toLowerCase() === 'level up' ? (
-    <details className="rounded-xl border border-slate-200 bg-white p-3">
-      <summary className="cursor-pointer text-xs font-bold text-slate-700">Testes privados do TikTok ▾</summary>
-      <div className="mt-3"><TikTokSandboxPublishPanel
-        contentId={content.id}
-        selected={Boolean(content.socialPublications.find(p => p.platform === 'TIKTOK' && p.selected))}
-        hasVideo={Boolean(content.finalMediaUrl && isVideoMedia)}
-        initialCaption={content.caption || ''}
-        videoUrl={content.finalMediaUrl || ''}
-      /></div>
-    </details>
+                                                        {content.socialPublications.some(p => p.platform === 'TIKTOK' && p.selected) ? (
+    <TikTokProductionPublishPanel contentId={content.id} clientId={content.clientId}
+      caption={content.caption || ''} videoUrl={content.finalMediaUrl || ''}
+      initialStatus={content.socialPublications.find(p => p.platform === 'TIKTOK')?.status || 'SELECIONADO'} />
   ) : null}
 
-                                                        <div className="rounded-xl border border-slate-200 bg-white p-4">
+                                                        {instagramSelected ? (
+  <div className="rounded-xl border border-slate-200 bg-white p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><p className="text-sm font-black text-slate-950">Instagram</p>
            <p className="mt-0.5 text-[11px] text-slate-500">{instagramConnection?.username ? '@' + instagramConnection.username : 'Conecte uma conta para publicar'}</p>
@@ -787,6 +781,7 @@ export default async function ProntoParaPostarPage({
       </div>
       <p className="mt-2 text-[10px] text-slate-500">{instagramReady ? (hasCaption ? 'Material e legenda prontos.' : 'Material pronto. Legenda opcional.') : publishDisabledReason || 'Confira o material e a conexão.'}</p>
    </div>
+) : null}
 
                                                         <details className="rounded-xl border border-slate-200 bg-white p-3">
        <summary className="cursor-pointer text-xs font-bold text-slate-700">Mais opções ▾</summary>
