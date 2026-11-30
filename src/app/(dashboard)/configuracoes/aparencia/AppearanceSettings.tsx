@@ -29,7 +29,72 @@ import {
   subscribeAppearance,
   type AprovUpAppearance,
   type AprovUpBackground,
+  type AprovUpBackgroundOption,
 } from "@/components/theme/appearance";
+
+
+const PHOTO_OPTIONS =
+  BACKGROUND_OPTIONS.filter(
+    (option) =>
+      option.kind !==
+      "abstract"
+  );
+
+const ABSTRACT_OPTIONS =
+  BACKGROUND_OPTIONS.filter(
+    (option) =>
+      option.kind ===
+      "abstract"
+  );
+
+
+function BackgroundChoice({
+  option,
+  pressed,
+  onPick,
+}: {
+  option: AprovUpBackgroundOption;
+  pressed: boolean;
+  onPick: (
+    background: AprovUpBackground
+  ) => void;
+}) {
+  return (
+    <button
+      type="button"
+      className="ap-bg-option flex flex-col gap-1.5 text-left text-sm font-semibold text-slate-800"
+      aria-pressed={pressed}
+      title={option.description}
+      onClick={() =>
+        onPick(
+          option.id
+        )
+      }
+    >
+      <span
+        className="ap-bg-tile"
+        data-preset={option.id}
+      />
+
+      <span className="mt-0.5">
+        {option.label}
+      </span>
+
+      {option.credit ? (
+        <span className="ap-bg-credit">
+          Foto: {option.credit}
+        </span>
+      ) : null}
+
+      {option.kind ===
+      "auto" ? (
+        <span className="ap-bg-credit">
+          Acompanha o tema
+        </span>
+      ) : null}
+    </button>
+  );
+}
 
 
 const MAX_UPLOAD_BYTES =
@@ -358,33 +423,45 @@ export function AppearanceSettings() {
         </h2>
 
         <p className="mt-1 text-sm text-slate-600">
-          Cada fundo tem uma versão clara e uma escura, que acompanham o tema.
+          Fotos reais em alta resolução. Um véu automático mantém a leitura dos painéis em qualquer foto.
         </p>
 
-        <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {BACKGROUND_OPTIONS.map(
+        <h3 className="ap-bg-group-title mt-5">
+          Fotos
+        </h3>
+
+        <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {PHOTO_OPTIONS.map(
             (option) => (
-              <button
+              <BackgroundChoice
                 key={option.id}
-                type="button"
-                className="ap-bg-option flex flex-col gap-2 text-left text-sm font-semibold text-slate-800"
-                aria-pressed={
+                option={option}
+                pressed={
                   appearance.background ===
                   option.id
                 }
-                onClick={() =>
-                  pickBackground(
-                    option.id
-                  )
-                }
-              >
-                <span
-                  className="ap-bg-tile"
-                  data-preset={option.id}
-                />
+                onPick={pickBackground}
+              />
+            )
+          )}
+        </div>
 
-                {option.label}
-              </button>
+        <h3 className="ap-bg-group-title mt-6">
+          Abstratos e sua imagem
+        </h3>
+
+        <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {ABSTRACT_OPTIONS.map(
+            (option) => (
+              <BackgroundChoice
+                key={option.id}
+                option={option}
+                pressed={
+                  appearance.background ===
+                  option.id
+                }
+                onPick={pickBackground}
+              />
             )
           )}
 

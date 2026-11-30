@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import {
+  AppDockLink,
   AppSidebarNav,
   type AppSidebarNavItem,
 } from "@/components/layout/AppSidebarNav";
@@ -55,12 +56,17 @@ type MenuDefinition = {
   requiredFeature?: SaasFeature;
   icon: AppSidebarNavItem["icon"];
   activePrefixes: string[];
-  groupStart?: boolean;
+  excludePrefixes?: string[];
+  // "primary": antes da Conferencia; "secondary": depois dela.
+  zone: "primary" | "secondary";
 };
 
 
-// AprovUp V5.0 Glass: menu lateral flutuante (Dock).
+// AprovUp V5.1 Glass: menu lateral flutuante (Dock).
 // As regras de permissao e de plano continuam as mesmas da V2.
+// V5.1: "Pronto para Postar" saiu do Dock (segue acessivel pelas telas
+// de Social Media) e a Conferencia ocupa o lugar dele, logo apos o
+// Calendario editorial.
 export async function AppSidebar() {
   const locale =
     await getLocale();
@@ -87,6 +93,8 @@ export async function AppSidebar() {
         "/operacao",
       permission:
         "dashboard.view",
+      zone:
+        "primary",
       activePrefixes: [
         "/operacao",
       ],
@@ -106,6 +114,8 @@ export async function AppSidebar() {
           : "/secretaria/reunioes",
       permission:
         "secretary.use",
+      zone:
+        "primary",
       activePrefixes: [
         "/secretaria",
       ],
@@ -120,11 +130,14 @@ export async function AppSidebar() {
         "/clientes",
       permission:
         "social.view",
-      groupStart:
-        true,
+      zone:
+        "primary",
       activePrefixes: [
         "/clientes",
         "/social-media",
+      ],
+      excludePrefixes: [
+        "/social-media/diretoria",
       ],
     },
 
@@ -137,24 +150,10 @@ export async function AppSidebar() {
         "/calendario-editorial",
       permission:
         "social.view",
+      zone:
+        "primary",
       activePrefixes: [
         "/calendario-editorial",
-      ],
-    },
-
-    {
-      name:
-        t(locale, "nav.readyToPost"),
-      icon:
-        "ready",
-      path:
-        "/pronto-para-postar",
-      permission:
-        "social.manage",
-      requiredFeature:
-        "socialPosting",
-      activePrefixes: [
-        "/pronto-para-postar",
       ],
     },
 
@@ -167,8 +166,8 @@ export async function AppSidebar() {
         "/design",
       permission:
         "design.view",
-      groupStart:
-        true,
+      zone:
+        "secondary",
       activePrefixes: [
         "/design",
       ],
@@ -183,6 +182,8 @@ export async function AppSidebar() {
         "/filmmaker",
       permission:
         "filmmaker.view",
+      zone:
+        "secondary",
       activePrefixes: [
         "/filmmaker",
         "/captacoes",
@@ -200,8 +201,8 @@ export async function AppSidebar() {
         "crm.view",
       requiredFeature:
         "crm",
-      groupStart:
-        true,
+      zone:
+        "secondary",
       activePrefixes: [
         "/crm",
       ],
@@ -216,6 +217,8 @@ export async function AppSidebar() {
         "/financas",
       permission:
         "settings.manage",
+      zone:
+        "secondary",
       activePrefixes: [
         "/financas",
       ],
@@ -230,6 +233,8 @@ export async function AppSidebar() {
         "/mapa-mental",
       permission:
         "mindmap.view",
+      zone:
+        "secondary",
       activePrefixes: [
         "/mapa-mental",
       ],
@@ -237,7 +242,7 @@ export async function AppSidebar() {
   ];
 
 
-  const items: AppSidebarNavItem[] =
+  const allowed =
     definitions
       .filter(
         (item) =>
@@ -270,11 +275,58 @@ export async function AppSidebar() {
               item.icon,
             activePrefixes:
               item.activePrefixes,
-            groupStart:
-              item.groupStart,
+            excludePrefixes:
+              item.excludePrefixes,
+            zone:
+              item.zone,
           };
         }
       );
+
+
+  // Separador visual sempre que o grupo muda (inicio, social,
+  // producao, gestao), considerando so os modulos visiveis ao usuario.
+  const groupOf: Record<
+    AppSidebarNavItem["icon"],
+    string
+  > = {
+    dashboard: "home",
+    secretary: "home",
+    social: "social",
+    calendar: "social",
+    conference: "social",
+    design: "production",
+    filmmaker: "production",
+    crm: "business",
+    finance: "business",
+    mindmap: "business",
+  };
+
+  const grouped =
+    allowed.map(
+      (item, index) => ({
+        ...item,
+        groupStart:
+          index > 0 &&
+          groupOf[item.icon] !==
+            groupOf[allowed[index - 1].icon],
+      })
+    );
+
+
+  const primaryItems: AppSidebarNavItem[] =
+    grouped.filter(
+      (item) =>
+        item.zone ===
+        "primary"
+    );
+
+  const secondaryItems: AppSidebarNavItem[] =
+    grouped.filter(
+      (item) =>
+        item.zone ===
+        "secondary"
+    );
 
 
   const canManageSettings =
@@ -306,20 +358,27 @@ export async function AppSidebar() {
       </Link>
 
 
-      <div className="ap-dock-body">
+      <nav
+        className="ap-dock-body ap-dock-nav"
+        aria-label={t(locale, "nav.mainMenu")}
+      >
         <AppSidebarNav
-          items={items}
+          items={primaryItems}
         />
 
         {(["DIRECTOR", "SOCIAL_MEDIA"].includes(user.role) && hasPermission(user, "social.view")) ? (
-          <div className="ap-dock-item">
-            <Link href="/social-media/diretoria" className="ap-dock-link" aria-label="Conferência">
-              <span className="ap-dock-icon"><ShieldCheck size={19} strokeWidth={1.8} /></span>
-              <span className="ap-dock-label">Conferência</span>
-            </Link>
-          </div>
+          <AppDockLink
+            href="/social-media/diretoria"
+            name={t(locale, "nav.conference")}
+            icon="conference"
+            activePrefixes={["/social-media/diretoria"]}
+          />
         ) : null}
-      </div>
+
+        <AppSidebarNav
+          items={secondaryItems}
+        />
+      </nav>
 
 
       <details className="ap-dock-more">

@@ -42,6 +42,8 @@ const messages = {
       appearance: "Aparência",
       expandMenu: "Expandir menu",
       collapseMenu: "Recolher menu",
+      conference: "Conferência",
+      mainMenu: "Menu principal",
     },
     header: {
       dashboardTitle: "Dashboard",
@@ -125,6 +127,8 @@ const messages = {
       appearance: "Appearance",
       expandMenu: "Expand menu",
       collapseMenu: "Collapse menu",
+      conference: "Review",
+      mainMenu: "Main menu",
     },
     header: {
       dashboardTitle: "Dashboard",

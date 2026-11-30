@@ -1,6 +1,12 @@
 /* =========================================================
-   APROVUP V5.0 - GLASS EXPERIENCE
-   Design system oficial da interface (fase 1: shell e tokens)
+   APROVUP V5.1 - GLASS EXPERIENCE
+   Design system oficial da interface (shell, tokens e fundos)
+
+   Camadas (detalhes em docs/APROVUP_V5_GLASS.md):
+     L0 Ambiente   - foto real ou abstrato, sempre com veu minimo
+     L1 Navegacao  - vidro liquido: so Dock e cabecalho (--g-nav)
+     L2 Conteudo   - material espesso: cards das telas (--g-surface)
+     L3 Flutuante  - quase solido: menus, popovers e modais
 
    Ordem deste arquivo:
      1. Tokens (claro)
@@ -28,15 +34,18 @@
   --g-accent-gradient: linear-gradient(135deg, #2F6DF6, #3B2BD0);
   --g-blur: var(--ap-glass-blur, 20px);
 
-  --g-surface: rgba(255, 255, 255, 0.72);
+  --g-surface: rgba(255, 255, 255, 0.76);
   --g-surface-strong: rgba(255, 255, 255, 0.92);
   --g-edge: rgba(255, 255, 255, 0.75);
+  --g-nav: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.44));
+  --g-rim: linear-gradient(140deg, #FFFFFF, rgba(255, 255, 255, 0.5) 40%, rgba(255, 255, 255, 0.82));
+  --g-nav-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --g-shadow: 0 14px 40px rgba(30, 41, 90, 0.13), 0 1px 2px rgba(15, 23, 42, 0.05);
   --g-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   --g-input: rgba(255, 255, 255, 0.86);
   --g-scrim: 244, 246, 250;
-  --g-scrim-min: 0.45;
-  --g-tooltip: rgba(11, 19, 36, 0.92);
+  --g-scrim-min: 0.4;
+  --g-tooltip: rgba(10, 14, 26, 0.92);
 
   --ap-bg: rgba(255, 255, 255, 0.4);
   --ap-surface: var(--g-surface);
@@ -50,8 +59,8 @@
   --ap-radius-xs: 8px;
   --ap-radius-sm: 10px;
   --ap-radius-md: 14px;
-  --ap-radius-card: 18px;
-  --ap-radius-panel: 22px;
+  --ap-radius-card: 20px;
+  --ap-radius-panel: 24px;
 
   --ap-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
   --ap-shadow-sm: 0 6px 20px rgba(30, 41, 90, 0.08);
@@ -63,12 +72,6 @@
     radial-gradient(50% 55% at 92% 10%, rgba(99, 83, 238, 0.26), transparent 62%),
     radial-gradient(60% 55% at 55% 105%, rgba(47, 109, 246, 0.2), transparent 64%),
     #EEF2FA;
-  --ap-preset-horizonte:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Ccircle cx='1000' cy='150' r='70' fill='%23FFD9B8' fill-opacity='.5'/%3E%3Cpath d='M0 230 180 150 320 210 520 110 700 200 880 130 1060 210 1240 140 1440 200V400H0Z' fill='%23B9A9CC' fill-opacity='.45'/%3E%3Cpath d='M0 290 220 220 420 280 640 200 860 290 1080 230 1300 280 1440 250V400H0Z' fill='%23A193B8' fill-opacity='.5'/%3E%3Cpath d='M0 340 300 300 620 345 940 305 1240 340 1440 320V400H0Z' fill='%238A7EA6' fill-opacity='.5'/%3E%3C/svg%3E") center bottom / 100% 48% no-repeat,
-    linear-gradient(180deg, #DCE6F7 0%, #EBDCEA 45%, #F6DCC8 72%, #EFE3DA 100%);
-  --ap-preset-arquitetura:
-    repeating-linear-gradient(90deg, transparent 0 calc(25% - 4px), rgba(70, 58, 52, 0.18) calc(25% - 4px) 25%),
-    linear-gradient(180deg, #E4E7ED 0 7%, #D6E1EF 7%, #EFDCCB 58%, #DCCABD 59%, #E8DDD4 100%);
   --ap-preset-grafite:
     radial-gradient(70% 60% at 25% 0%, #FFFFFF, transparent 70%),
     linear-gradient(160deg, #E4E7EC, #CED3DB);
@@ -83,15 +86,18 @@
 /* 2. TOKENS - ESCURO ====================================== */
 
 :root[data-aprovup-theme="dark"] .aprovup-app-shell.ap-glass {
-  --g-surface: rgba(22, 30, 52, 0.5);
+  --g-surface: rgba(20, 26, 46, 0.62);
   --g-surface-strong: rgba(16, 22, 40, 0.92);
   --g-edge: rgba(255, 255, 255, 0.12);
+  --g-nav: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+  --g-rim: linear-gradient(140deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.12) 34%, rgba(255, 255, 255, 0.04) 64%, rgba(255, 255, 255, 0.32));
+  --g-nav-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.3);
   --g-shadow: 0 18px 48px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
   --g-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   --g-input: rgba(6, 10, 22, 0.5);
   --g-scrim: 4, 8, 20;
   --g-scrim-min: 0.35;
-  --g-tooltip: rgba(248, 250, 252, 0.95);
+  --g-tooltip: rgba(10, 14, 26, 0.94);
 
   --ap-bg: rgba(255, 255, 255, 0.03);
   --ap-surface-2: rgba(255, 255, 255, 0.05);
@@ -111,12 +117,6 @@
     radial-gradient(50% 55% at 88% 18%, rgba(59, 43, 208, 0.58), transparent 62%),
     radial-gradient(60% 55% at 55% 100%, rgba(47, 109, 246, 0.38), transparent 64%),
     #060A18;
-  --ap-preset-horizonte:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Ccircle cx='1000' cy='150' r='70' fill='%23F7C99B' fill-opacity='.5'/%3E%3Cpath d='M0 230 180 150 320 210 520 110 700 200 880 130 1060 210 1240 140 1440 200V400H0Z' fill='%236B5578' fill-opacity='.75'/%3E%3Cpath d='M0 290 220 220 420 280 640 200 860 290 1080 230 1300 280 1440 250V400H0Z' fill='%233E3352' fill-opacity='1'/%3E%3Cpath d='M0 340 300 300 620 345 940 305 1240 340 1440 320V400H0Z' fill='%23231E33' fill-opacity='1'/%3E%3C/svg%3E") center bottom / 100% 48% no-repeat,
-    linear-gradient(180deg, #141B36 0%, #3B3E6E 36%, #B9786A 62%, #E6AE86 72%, #5B4A63 100%);
-  --ap-preset-arquitetura:
-    repeating-linear-gradient(90deg, transparent 0 calc(25% - 5px), rgba(16, 11, 9, 0.82) calc(25% - 5px) 25%),
-    linear-gradient(180deg, #1C1715 0 7%, #4C5672 7%, #B98E70 55%, #6E5444 58%, #2A221F 59%, #1C1715 100%);
   --ap-preset-grafite:
     radial-gradient(70% 60% at 25% 0%, #2B3345, transparent 70%),
     radial-gradient(50% 50% at 90% 90%, #1B2A4A, transparent 70%),
@@ -138,8 +138,6 @@
 }
 
 :root[data-ap-bg="neutro"] .ap-glass .ap-backdrop { background: var(--ap-preset-neutro); }
-:root[data-ap-bg="horizonte"] .ap-glass .ap-backdrop { background: var(--ap-preset-horizonte); }
-:root[data-ap-bg="arquitetura"] .ap-glass .ap-backdrop { background: var(--ap-preset-arquitetura); }
 :root[data-ap-bg="grafite"] .ap-glass .ap-backdrop { background: var(--ap-preset-grafite); }
 :root[data-ap-bg="nevoa"] .ap-glass .ap-backdrop { background: var(--ap-preset-nevoa); }
 
@@ -156,8 +154,33 @@
   background: rgba(var(--g-scrim), var(--ap-bg-dim, 0));
 }
 
-/* Imagem propria: sempre recebe um minimo de veu para manter o contraste. */
-:root[data-ap-bg="custom"] .ap-glass .ap-backdrop-dim {
+/* Fotos reais (public/backgrounds, 2560x1600 e 1440x900; creditos em
+   docs/APROVUP_V5_GLASS.md). "auto" usa uma foto clara no tema claro e
+   uma escura no tema escuro. A cor antes da url aparece enquanto carrega. */
+:root[data-ap-bg="auto"] .ap-glass .ap-backdrop { background: #D5DCE8 url("/backgrounds/horizonte.jpg") center / cover no-repeat; }
+:root[data-aprovup-theme="dark"][data-ap-bg="auto"] .ap-glass .ap-backdrop { background: #16151E url("/backgrounds/entardecer.jpg") center / cover no-repeat; }
+:root[data-ap-bg="entardecer"] .ap-glass .ap-backdrop { background: #16151E url("/backgrounds/entardecer.jpg") center / cover no-repeat; }
+:root[data-ap-bg="horizonte"] .ap-glass .ap-backdrop { background: #D5DCE8 url("/backgrounds/horizonte.jpg") center / cover no-repeat; }
+:root[data-ap-bg="refugio"] .ap-glass .ap-backdrop { background: #D8DDE5 url("/backgrounds/refugio.jpg") center / cover no-repeat; }
+:root[data-ap-bg="floresta"] .ap-glass .ap-backdrop { background: #26332F url("/backgrounds/floresta.jpg") center / cover no-repeat; }
+:root[data-ap-bg="cidade"] .ap-glass .ap-backdrop { background: #0B0F1A url("/backgrounds/cidade.jpg") center / cover no-repeat; }
+:root[data-ap-bg="arquitetura"] .ap-glass .ap-backdrop { background: #DCE6F2 url("/backgrounds/arquitetura.jpg") center / cover no-repeat; }
+
+/* Telas comuns (ate 1440 px sem retina) e celulares baixam a versao menor. */
+@media (max-width: 1440px) and (max-resolution: 1.5dppx), (max-width: 820px) {
+  :root[data-ap-bg="auto"] .ap-glass .ap-backdrop { background-image: url("/backgrounds/horizonte-1440.jpg"); }
+  :root[data-aprovup-theme="dark"][data-ap-bg="auto"] .ap-glass .ap-backdrop { background-image: url("/backgrounds/entardecer-1440.jpg"); }
+  :root[data-ap-bg="entardecer"] .ap-glass .ap-backdrop { background-image: url("/backgrounds/entardecer-1440.jpg"); }
+  :root[data-ap-bg="horizonte"] .ap-glass .ap-backdrop { background-image: url("/backgrounds/horizonte-1440.jpg"); }
+  :root[data-ap-bg="refugio"] .ap-glass .ap-backdrop { background-image: url("/backgrounds/refugio-1440.jpg"); }
+  :root[data-ap-bg="floresta"] .ap-glass .ap-backdrop { background-image: url("/backgrounds/floresta-1440.jpg"); }
+  :root[data-ap-bg="cidade"] .ap-glass .ap-backdrop { background-image: url("/backgrounds/cidade-1440.jpg"); }
+  :root[data-ap-bg="arquitetura"] .ap-glass .ap-backdrop { background-image: url("/backgrounds/arquitetura-1440.jpg"); }
+}
+
+/* Fotos e imagem propria sempre recebem um minimo de veu (40% no claro,
+   35% no escuro), como recomenda o guia de materiais da Apple. */
+:root:is([data-ap-bg="custom"], [data-ap-bg="auto"], [data-ap-bg="entardecer"], [data-ap-bg="horizonte"], [data-ap-bg="refugio"], [data-ap-bg="floresta"], [data-ap-bg="cidade"], [data-ap-bg="arquitetura"]) .ap-glass .ap-backdrop-dim {
   background: rgba(var(--g-scrim), max(var(--g-scrim-min), var(--ap-bg-dim, 0)));
 }
 
@@ -170,8 +193,8 @@
 
 /* Cards de primeiro nivel viram vidro fosco. */
 .ap-glass .ap-app-main .bg-white:not(.bg-white .bg-white) {
-  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(165%);
-  backdrop-filter: blur(var(--g-blur)) saturate(165%);
+  -webkit-backdrop-filter: blur(min(var(--g-blur), 18px)) saturate(160%);
+  backdrop-filter: blur(min(var(--g-blur), 18px)) saturate(160%);
 }
 
 /* Cards dentro de cards ficam mais leves e sem desfoque (desempenho e leitura). */
@@ -202,22 +225,37 @@
   flex-direction: column;
   align-self: center;
   gap: 6px;
-  width: 68px;
+  width: 72px;
   max-height: calc(100dvh - 24px);
   margin: 12px 0 12px 12px;
-  padding: 10px;
+  padding: 12px;
   box-sizing: border-box;
-  border: 1px solid var(--g-edge);
-  border-radius: 26px;
-  background: var(--g-surface);
-  box-shadow: var(--g-shadow), var(--g-highlight);
+  border: 0;
+  border-radius: 30px;
+  background: var(--g-nav);
+  box-shadow: var(--g-shadow), var(--g-nav-highlight);
   color: var(--ap-text);
-  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(170%);
-  backdrop-filter: blur(var(--g-blur)) saturate(170%);
+  -webkit-backdrop-filter: blur(calc(var(--g-blur) + 8px)) saturate(185%);
+  backdrop-filter: blur(calc(var(--g-blur) + 8px)) saturate(185%);
   transition: width 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .ap-glass .ap-dock[data-expanded="true"] { width: 236px; }
+
+/* Borda luminosa do vidro de navegacao (Dock e cabecalho): anel de 1 px
+   recortado por mascara, para o degrade nao tingir o vidro por baixo. */
+.ap-glass :is(.ap-dock, .ap-topbar-inner)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--g-rim);
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
 
 .ap-glass .ap-dock-brand {
   display: flex;
@@ -231,14 +269,14 @@
 }
 
 .ap-glass .ap-dock-brand-mark {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   flex: none;
-  padding: 6px;
+  padding: 7px;
   box-sizing: border-box;
-  border-radius: 14px;
+  border-radius: 15px;
   background: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(47, 109, 246, 0.25);
+  box-shadow: 0 8px 20px rgba(47, 109, 246, 0.3);
   object-fit: contain;
 }
 
@@ -287,8 +325,6 @@
   color: var(--ap-text);
 }
 
-.ap-glass .ap-dock[data-expanded="false"] .ap-dock-link:hover { transform: scale(1.08); }
-
 .ap-glass .ap-dock-link:focus-visible {
   outline: 2px solid var(--g-accent);
   outline-offset: 2px;
@@ -297,7 +333,21 @@
 .ap-glass .ap-dock-link.is-active {
   background: var(--g-accent-gradient);
   color: #FFFFFF;
-  box-shadow: 0 8px 22px rgba(47, 109, 246, 0.38);
+  box-shadow: 0 10px 26px rgba(47, 109, 246, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Dock recolhido (desktop): botoes quadrados de 46 px, centralizados. */
+@media (min-width: 1025px) {
+  .ap-glass .ap-dock[data-expanded="false"] .ap-dock-link {
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin: 0 auto;
+    padding: 0;
+    border-radius: 16px;
+  }
+
+  .ap-glass .ap-dock[data-expanded="false"] .ap-dock-link:hover { transform: scale(1.1); }
 }
 
 .ap-glass .ap-dock-link.is-blocked { opacity: 0.55; }
@@ -320,13 +370,13 @@
 /* Dock recolhido: o nome vira tooltip ao passar o mouse ou focar pelo teclado. */
 .ap-glass .ap-dock[data-expanded="false"] .ap-dock-label {
   position: absolute;
-  left: calc(100% + 18px);
+  left: calc(100% + 24px);
   top: 50%;
   z-index: 5;
   padding: 7px 11px;
   border-radius: 10px;
   background: var(--g-tooltip);
-  color: var(--ap-bg-deep, #0B1324);
+  color: #FFFFFF;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
   font-size: 12px;
   opacity: 0;
@@ -334,8 +384,6 @@
   transform: translate(-6px, -50%);
   transition: opacity 160ms ease, transform 160ms ease;
 }
-
-:root:not([data-aprovup-theme="dark"]) .ap-glass .ap-dock[data-expanded="false"] .ap-dock-label { color: #FFFFFF; }
 
 .ap-glass .ap-dock[data-expanded="false"] .ap-dock-link:is(:hover, :focus-visible) .ap-dock-label {
   opacity: 1;
@@ -455,10 +503,11 @@
 }
 
 @media (max-height: 760px) and (min-width: 1025px) {
-  .ap-glass .ap-dock { gap: 4px; padding: 8px; }
+  .ap-glass .ap-dock { gap: 4px; width: 64px; padding: 9px; }
   .ap-glass .ap-dock-link { height: 38px; }
+  .ap-glass .ap-dock[data-expanded="false"] .ap-dock-link { width: 40px; height: 38px; border-radius: 13px; }
   .ap-glass .ap-dock-brand { height: 40px; }
-  .ap-glass .ap-dock-brand-mark { width: 38px; height: 38px; }
+  .ap-glass .ap-dock-brand-mark { width: 40px; height: 40px; padding: 6px; border-radius: 13px; }
   .ap-glass .ap-dock-separator { margin: 3px 10px; }
 }
 
@@ -477,15 +526,16 @@
 }
 
 .ap-glass .ap-topbar-inner {
-  height: 62px;
+  position: relative;
+  height: 64px;
   padding: 0 10px 0 20px;
   box-sizing: border-box;
-  border: 1px solid var(--g-edge);
-  border-radius: 22px;
-  background: var(--g-surface);
-  box-shadow: var(--g-shadow), var(--g-highlight);
-  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(170%);
-  backdrop-filter: blur(var(--g-blur)) saturate(170%);
+  border: 0;
+  border-radius: 24px;
+  background: var(--g-nav);
+  box-shadow: var(--g-shadow), var(--g-nav-highlight);
+  -webkit-backdrop-filter: blur(calc(var(--g-blur) + 8px)) saturate(185%);
+  backdrop-filter: blur(calc(var(--g-blur) + 8px)) saturate(185%);
 }
 
 .ap-glass .ap-topbar-eyebrow {
@@ -581,8 +631,41 @@
 
 .ap-glass .ap-bg-tile[data-preset="neutro"] { background: var(--ap-preset-neutro); }
 .ap-glass .ap-bg-tile[data-preset="aurora"] { background: var(--ap-preset-aurora); }
-.ap-glass .ap-bg-tile[data-preset="horizonte"] { background: var(--ap-preset-horizonte); }
-.ap-glass .ap-bg-tile[data-preset="arquitetura"] { background: var(--ap-preset-arquitetura); }
+.ap-glass .ap-bg-tile[data-preset="entardecer"] { background: #16151E url("/backgrounds/entardecer-thumb.jpg") center / cover no-repeat; }
+.ap-glass .ap-bg-tile[data-preset="horizonte"] { background: #D5DCE8 url("/backgrounds/horizonte-thumb.jpg") center / cover no-repeat; }
+.ap-glass .ap-bg-tile[data-preset="refugio"] { background: #D8DDE5 url("/backgrounds/refugio-thumb.jpg") center / cover no-repeat; }
+.ap-glass .ap-bg-tile[data-preset="floresta"] { background: #26332F url("/backgrounds/floresta-thumb.jpg") center / cover no-repeat; }
+.ap-glass .ap-bg-tile[data-preset="cidade"] { background: #0B0F1A url("/backgrounds/cidade-thumb.jpg") center / cover no-repeat; }
+.ap-glass .ap-bg-tile[data-preset="arquitetura"] { background: #DCE6F2 url("/backgrounds/arquitetura-thumb.jpg") center / cover no-repeat; }
+
+/* Automatico: metade clara (tema claro) e metade escura (tema escuro). */
+.ap-glass .ap-bg-tile[data-preset="auto"] {
+  position: relative;
+  overflow: hidden;
+  background: #16151E url("/backgrounds/entardecer-thumb.jpg") center / cover no-repeat;
+}
+
+.ap-glass .ap-bg-tile[data-preset="auto"]::after {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 0;
+  border-right: 2px solid rgba(255, 255, 255, 0.9);
+  background: #D5DCE8 url("/backgrounds/horizonte-thumb.jpg") center / cover no-repeat;
+}
+
+.ap-glass .ap-bg-credit {
+  color: var(--ap-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ap-glass .ap-bg-group-title {
+  color: var(--ap-text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
 .ap-glass .ap-bg-tile[data-preset="grafite"] { background: var(--ap-preset-grafite); }
 .ap-glass .ap-bg-tile[data-preset="nevoa"] { background: var(--ap-preset-nevoa); }
 
@@ -603,6 +686,7 @@
 /* 8. ACESSIBILIDADE ======================================= */
 
 :root[data-ap-glass="solid"] .aprovup-app-shell.ap-glass {
+  --g-nav: #FFFFFF;
   --g-surface: #FFFFFF;
   --g-surface-strong: #FFFFFF;
   --g-input: #FFFFFF;
@@ -614,6 +698,7 @@
 }
 
 :root[data-aprovup-theme="dark"][data-ap-glass="solid"] .aprovup-app-shell.ap-glass {
+  --g-nav: #111A2C;
   --g-surface: #111A2C;
   --g-surface-strong: #111A2C;
   --g-input: #0B1220;
@@ -634,6 +719,8 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
+  .aprovup-app-shell.ap-glass { --g-nav: var(--g-surface-strong); }
+
   .ap-glass,
   .ap-glass * {
     -webkit-backdrop-filter: none !important;
@@ -663,16 +750,20 @@
     bottom: 10px;
     left: 10px;
     z-index: 100;
+    align-self: stretch;
     width: min(290px, 84vw) !important;
     max-height: none;
     margin: 0;
     overflow-y: auto;
+    border: 1px solid var(--g-edge);
     background: var(--g-surface-strong);
     transform: translateX(calc(-100% - 24px));
     transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body.ap-mobile-nav-open .ap-glass .ap-dock { transform: translateX(0); }
+
+  .ap-glass .ap-dock::before { display: none; }
 
   .ap-glass .ap-dock .ap-dock-label {
     position: static !important;
