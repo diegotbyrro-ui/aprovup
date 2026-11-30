@@ -43,7 +43,7 @@ function PolicySection({
 
 export const metadata = {
   title:
-    'Privacy Policy | AprovUp',
+    'Privacy Policy',
 };
 
 
