@@ -7,11 +7,9 @@ import {
   Bot,
   BrainCircuit,
   BriefcaseBusiness,
-  CalendarDays,
   LayoutDashboard,
   Lock,
   PenTool,
-  ShieldCheck,
   WalletCards,
   Users,
   Video,
@@ -19,41 +17,31 @@ import {
 } from "lucide-react";
 
 
-export type AppSidebarNavIcon =
-  | "dashboard"
-  | "secretary"
-  | "social"
-  | "calendar"
-  | "conference"
-  | "filmmaker"
-  | "design"
-  | "crm"
-  | "finance"
-  | "mindmap";
-
-
 export type AppSidebarNavItem = {
   name: string;
   path: string;
   href: string;
   blocked: boolean;
-  icon: AppSidebarNavIcon;
+  icon:
+    | "dashboard"
+    | "secretary"
+    | "social"
+    | "filmmaker"
+    | "design"
+    | "crm"
+    | "finance"
+    | "mindmap";
   activePrefixes: string[];
-  excludePrefixes?: string[];
-  badge?: string;
-  groupStart?: boolean;
 };
 
 
 const iconMap: Record<
-  AppSidebarNavIcon,
+  AppSidebarNavItem["icon"],
   LucideIcon
 > = {
   dashboard: LayoutDashboard,
   secretary: Bot,
   social: Users,
-  calendar: CalendarDays,
-  conference: ShieldCheck,
   filmmaker: Video,
   design: PenTool,
   crm: BriefcaseBusiness,
@@ -62,123 +50,24 @@ const iconMap: Record<
 };
 
 
-function matchesPrefix(
-  pathname: string,
-  prefix: string
-) {
-  return (
-    pathname === prefix ||
-    pathname.startsWith(
-      `${prefix}/`
-    )
-  );
-}
-
-
 function itemIsActive(
   pathname: string,
-  item: Pick<
-    AppSidebarNavItem,
-    "blocked" | "activePrefixes" | "excludePrefixes"
-  >
+  item: AppSidebarNavItem
 ) {
   if (item.blocked) {
     return false;
   }
 
-  if (
-    item.excludePrefixes?.some(
-      (prefix) =>
-        matchesPrefix(
-          pathname,
-          prefix
-        )
-    )
-  ) {
-    return false;
-  }
-
   return item.activePrefixes.some(
     (prefix) =>
-      matchesPrefix(
-        pathname,
-        prefix
+      pathname === prefix ||
+      pathname.startsWith(
+        `${prefix}/`
       )
   );
 }
 
 
-function DockItem({
-  item,
-  active,
-}: {
-  item: AppSidebarNavItem;
-  active: boolean;
-}) {
-  const Icon =
-    iconMap[item.icon];
-
-  return (
-    <div className="ap-dock-item">
-      {item.groupStart ? (
-        <span
-          className="ap-dock-separator"
-          aria-hidden="true"
-        />
-      ) : null}
-
-      <Link
-        href={item.href}
-        aria-current={
-          active
-            ? "page"
-            : undefined
-        }
-        aria-label={item.name}
-        className={[
-          "ap-dock-link",
-          active
-            ? "is-active"
-            : "",
-          item.blocked
-            ? "is-blocked"
-            : "",
-        ].join(" ")}
-      >
-        <span className="ap-dock-icon">
-          <Icon
-            size={19}
-            strokeWidth={1.8}
-          />
-        </span>
-
-        <span className="ap-dock-label">
-          {item.name}
-        </span>
-
-        {item.blocked ? (
-          <span
-            className="ap-dock-lock"
-            title="Recurso indisponível no plano atual"
-          >
-            <Lock size={11} />
-          </span>
-        ) : null}
-
-        {item.badge &&
-        !item.blocked ? (
-          <span className="ap-dock-badge">
-            {item.badge}
-          </span>
-        ) : null}
-      </Link>
-    </div>
-  );
-}
-
-
-// Lista de modulos do Dock. O <nav> fica no AppSidebar, que pode
-// intercalar links proprios (ex.: Conferencia) entre os grupos.
 export function AppSidebarNav({
   items,
 }: {
@@ -188,56 +77,57 @@ export function AppSidebarNav({
     usePathname();
 
   return (
-    <>
-      {items.map((item) => (
-        <DockItem
-          key={item.name}
-          item={item}
-          active={itemIsActive(
+    <nav className="flex flex-col gap-1">
+      {items.map((item) => {
+        const Icon =
+          iconMap[item.icon];
+
+        const active =
+          itemIsActive(
             pathname,
             item
-          )}
-        />
-      ))}
-    </>
-  );
-}
+          );
 
+        return (
+          <Link
+            href={item.href}
+            key={item.name}
+            aria-current={
+              active
+                ? "page"
+                : undefined
+            }
+            className={[
+              "ap-sidebar-nav-link",
+              active
+                ? "ap-sidebar-nav-link-active"
+                : "",
+              item.blocked
+                ? "ap-sidebar-nav-link-blocked"
+                : "",
+            ].join(" ")}
+          >
+            <span className="flex min-w-0 items-center gap-3">
+              <span className="ap-sidebar-nav-icon">
+                <Icon size={17} />
+              </span>
 
-// Link avulso do Dock (mesmo visual e destaque de ativo dos modulos).
-export function AppDockLink({
-  href,
-  name,
-  icon,
-  activePrefixes,
-  groupStart = false,
-}: {
-  href: string;
-  name: string;
-  icon: AppSidebarNavIcon;
-  activePrefixes: string[];
-  groupStart?: boolean;
-}) {
-  const pathname =
-    usePathname();
+              <span className="truncate">
+                {item.name}
+              </span>
+            </span>
 
-  const item: AppSidebarNavItem = {
-    name,
-    path: href,
-    href,
-    blocked: false,
-    icon,
-    activePrefixes,
-    groupStart,
-  };
-
-  return (
-    <DockItem
-      item={item}
-      active={itemIsActive(
-        pathname,
-        item
-      )}
-    />
+            {item.blocked ? (
+              <span
+                className="ap-sidebar-lock"
+                title="Recurso indisponível no plano atual"
+              >
+                <Lock size={12} />
+              </span>
+            ) : null}
+          </Link>
+        );
+      })}
+    </nav>
   );
 }

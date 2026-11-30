@@ -1,5 +1,4 @@
 import "../aprovup-theme.css";
-import "../aprovup-glass.css";
 import "@xyflow/react/dist/style.css";
 
 export const dynamic =
@@ -29,14 +28,6 @@ import {
   RouteScrollReset,
 } from "@/components/layout/RouteScrollReset";
 
-import {
-  AprovUpBackdrop,
-} from "@/components/theme/AprovUpBackdrop";
-
-import {
-  APPEARANCE_BOOT_SCRIPT,
-} from "@/components/theme/appearance";
-
 
 export default function DashboardLayout({
   children,
@@ -45,19 +36,10 @@ export default function DashboardLayout({
     React.ReactNode;
 }) {
   return (
-    <div className="aprovup-app-shell ap-glass fixed inset-0 flex h-[100dvh] max-h-[100dvh] w-full overflow-hidden">
-      <script
-        dangerouslySetInnerHTML={{
-          __html:
-            APPEARANCE_BOOT_SCRIPT,
-        }}
-      />
-
-      <AprovUpBackdrop />
-
+    <div className="aprovup-app-shell fixed inset-0 flex h-[100dvh] max-h-[100dvh] w-full overflow-hidden">
       <AppSidebar />
 
-      <div className="ap-glass-column flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <AppHeader />
         <DirectorIntegrationAlert />
 

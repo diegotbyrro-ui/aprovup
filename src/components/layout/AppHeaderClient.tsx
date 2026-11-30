@@ -12,7 +12,6 @@ import {
   ChevronDown,
   LogOut,
   Menu,
-  Palette,
   Search,
   UserRound,
   X,
@@ -58,10 +57,6 @@ type AppHeaderClientProps = {
 
   notificationCount:
     number;
-
-  agencyName?:
-    | string
-    | null;
 };
 
 
@@ -253,7 +248,6 @@ export function AppHeaderClient({
   userEmail,
   role,
   notificationCount,
-  agencyName = null,
 }: AppHeaderClientProps) {
   const pathname =
     usePathname();
@@ -411,15 +405,7 @@ export function AppHeaderClient({
 
           <div className="ap-topbar-context">
             <p className="ap-topbar-eyebrow">
-              {agencyName ? (
-                <span className="ap-topbar-agency">
-                  {agencyName}
-                </span>
-              ) : null}
-
-              <span>
-                {meta.description}
-              </span>
+              {meta.description}
             </p>
 
             <p className="ap-topbar-title">
@@ -535,21 +521,6 @@ export function AppHeaderClient({
 
 
                 <div className="ap-user-dropdown-separator" />
-
-
-                <Link
-                  href="/configuracoes/aparencia"
-                  className="ap-user-dropdown-item"
-                >
-                  <Palette
-                    size={16}
-                  />
-
-                  {t(
-                    locale,
-                    "header.appearance"
-                  )}
-                </Link>
 
 
                 <Link
