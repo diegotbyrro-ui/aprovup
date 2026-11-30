@@ -1,6 +1,10 @@
 import Link from "next/link";
 
 import {
+  GoogleDataUseNotice,
+} from "@/components/integrations/GoogleDataUseNotice";
+
+import {
   Bot,
   CalendarDays,
   CheckCircle2,
@@ -752,6 +756,15 @@ export default async function IntegracoesPage({
                 </p>
 
               </div>
+
+            </div>
+
+
+            <div className="mt-4">
+
+              <GoogleDataUseNotice
+                variant="calendar"
+              />
 
             </div>
 

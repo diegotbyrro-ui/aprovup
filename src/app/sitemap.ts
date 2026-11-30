@@ -46,6 +46,20 @@ export default function sitemap():
 
     {
       url:
+        `${aprovupConfig.siteUrl}/site/privacy-policy`,
+
+      lastModified:
+        now,
+
+      changeFrequency:
+        'monthly',
+
+      priority:
+        0.4,
+    },
+
+    {
+      url:
         `${aprovupConfig.siteUrl}/site/termos`,
 
       lastModified:

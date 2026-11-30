@@ -463,6 +463,7 @@ export async function generateAiAnalysisAction(
         },
         body: JSON.stringify({
           model,
+          store: false,
           reasoning: {
             effort: "low",
           },

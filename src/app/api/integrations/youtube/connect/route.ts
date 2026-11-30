@@ -170,11 +170,11 @@ export async function GET(
     'consent'
   );
 
-  authUrl.searchParams.set(
-    'include_granted_scopes',
-    'true'
-  );
-
+  /*
+   * Sem include_granted_scopes: o token recebe somente os
+   * escopos do YouTube listados abaixo, nunca permissoes
+   * concedidas antes em outra integracao.
+   */
   authUrl.searchParams.set(
     'scope',
     [

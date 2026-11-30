@@ -677,6 +677,9 @@ export async function analyzeInstagramPerformance({
     model:
       config.model,
 
+    store:
+      false,
+
     reasoning: {
       effort:
         'low',

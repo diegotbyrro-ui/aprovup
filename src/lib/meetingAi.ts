@@ -192,6 +192,10 @@ export async function analyzeMeetingTranscript({
             model:
               config.model,
 
+            // Nao armazenar a resposta na OpenAI (contem transcricao do Google Meet).
+            store:
+              false,
+
             reasoning: {
               effort:
                 'medium',

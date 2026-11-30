@@ -30,7 +30,7 @@ export default function ExclusaoDeDadosPage() {
 
 
         <p className="mt-6 text-lg leading-relaxed text-slate-600">
-          Esta página explica como solicitar a exclusão de informações mantidas pelo AprovUp, inclusive dados provenientes de integrações com Facebook, Instagram e outros produtos da Meta.
+          Esta página explica como solicitar a exclusão de informações mantidas pelo AprovUp, inclusive dados provenientes de integrações com produtos da Meta (Facebook e Instagram) e do Google (Google Agenda, Google Meet e YouTube).
         </p>
 
 
@@ -56,6 +56,26 @@ export default function ExclusaoDeDadosPage() {
           <section>
 
             <h2 className="text-xl font-black text-slate-900">
+              Dados relacionados ao Google
+            </h2>
+
+            <p className="mt-3">
+              Quando o Google Agenda, o Google Meet ou o YouTube são conectados, o AprovUp armazena o e-mail da conta conectada, tokens de acesso criptografados, transcrições e resumos das reuniões criadas pelo AprovUp e os registros das publicações feitas no YouTube.
+            </p>
+
+            <p className="mt-3">
+              Ao clicar em Desconectar (Configurações › Integrações ou página do YouTube do cliente), o AprovUp revoga a autorização junto ao Google e apaga o token armazenado. Transcrições e resumos podem ser apagados excluindo a reunião em Secretária IA › Reuniões. O acesso também pode ser removido em
+              {' '}
+              <a href="https://myaccount.google.com/permissions" className="text-[#7554F7] underline">myaccount.google.com/permissions</a>
+              .
+            </p>
+
+          </section>
+
+
+          <section>
+
+            <h2 className="text-xl font-black text-slate-900">
               Como solicitar exclusão
             </h2>
 
@@ -66,11 +86,17 @@ export default function ExclusaoDeDadosPage() {
                 (82) 98112-2022
               </strong>
               {' '}
-              informando que deseja excluir os dados relacionados à integração Meta no AprovUp.
+              ou pelo e-mail
+              {' '}
+              <strong>
+                mktlevelup1@gmail.com
+              </strong>
+              {' '}
+              informando quais dados deseja excluir (integração Meta, integração Google ou conta no AprovUp).
             </p>
 
             <p className="mt-3">
-              Para que possamos localizar corretamente os dados, informe o nome da agência, o cliente cadastrado no AprovUp e a conta profissional do Instagram relacionada à solicitação.
+              Para que possamos localizar corretamente os dados, informe o nome da agência, o cliente cadastrado no AprovUp e a conta do Instagram ou do Google relacionada à solicitação.
             </p>
 
           </section>
@@ -87,7 +113,7 @@ export default function ExclusaoDeDadosPage() {
             </p>
 
             <p className="mt-3">
-              Quando aplicável, isso inclui tokens de acesso, identificadores da conexão e dados provenientes da integração Meta mantidos pelo AprovUp.
+              Quando aplicável, isso inclui tokens de acesso, identificadores da conexão e dados provenientes das integrações Meta e Google mantidos pelo AprovUp.
             </p>
 
           </section>

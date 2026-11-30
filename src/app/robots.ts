@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: ['/site', '/site/obrigado', '/site/politica-de-privacidade', '/site/termos'],
+        allow: ['/site', '/site/obrigado', '/site/politica-de-privacidade', '/site/privacy-policy', '/site/exclusao-de-dados', '/site/termos'],
         disallow: ['/site/leads', '/api/'],
       },
     ],

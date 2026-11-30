@@ -12,10 +12,6 @@ import {
   processPendingWhatsappEvents,
 } from '@/lib/secretaryWhatsApp';
 
-import {
-  processSecretaryMeetingRecordings,
-} from '@/lib/secretaryMeetingRecording';
-
 
 export async function runSecretaryAutomation() {
   const whatsappInbound =
@@ -146,37 +142,26 @@ export async function runSecretaryAutomation() {
       );
 
 
-  const meetingRecordings =
-    await processSecretaryMeetingRecordings(
-      1
-    )
-      .catch(
-        (
-          error
-        ) => {
-          console.error(
-            'SECRETARY MEETING RECORDING ERROR',
-            error
-          );
+  /*
+   * O processamento automatico de gravacoes do Meet foi
+   * desativado: o AprovUp nao baixa arquivos do Google Drive.
+   */
+  const meetingRecordings = {
+    checked:
+      0,
 
-          return {
-            checked:
-              0,
+    processed:
+      0,
 
-            processed:
-              0,
+    waiting:
+      0,
 
-            waiting:
-              0,
+    errors:
+      0,
 
-            errors:
-              1,
-
-            results:
-              [],
-          };
-        }
-      );
+    results:
+      [],
+  };
 
 
   return {
