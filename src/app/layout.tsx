@@ -41,6 +41,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       className="h-full antialiased"
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
         <DeploymentVersionGuard />

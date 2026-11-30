@@ -5,14 +5,20 @@ import {
   CreditCard,
   FileText,
   Headphones,
+  Palette,
   Settings,
   ShieldCheck,
+  Users,
 } from "lucide-react";
 
 import {
   AppSidebarNav,
   type AppSidebarNavItem,
 } from "@/components/layout/AppSidebarNav";
+
+import {
+  AppDockFrame,
+} from "@/components/layout/AppDockFrame";
 
 import {
   requireCurrentUser,
@@ -47,19 +53,14 @@ type MenuDefinition = {
   path: string;
   permission: PermissionKey;
   requiredFeature?: SaasFeature;
-  icon:
-    | "dashboard"
-    | "secretary"
-    | "social"
-    | "filmmaker"
-    | "design"
-    | "crm"
-    | "finance"
-    | "mindmap";
+  icon: AppSidebarNavItem["icon"];
   activePrefixes: string[];
+  groupStart?: boolean;
 };
 
 
+// AprovUp V5.0 Glass: menu lateral flutuante (Dock).
+// As regras de permissao e de plano continuam as mesmas da V2.
 export async function AppSidebar() {
   const locale =
     await getLocale();
@@ -119,10 +120,57 @@ export async function AppSidebar() {
         "/clientes",
       permission:
         "social.view",
+      groupStart:
+        true,
       activePrefixes: [
         "/clientes",
         "/social-media",
+      ],
+    },
+
+    {
+      name:
+        t(locale, "nav.editorialCalendar"),
+      icon:
+        "calendar",
+      path:
         "/calendario-editorial",
+      permission:
+        "social.view",
+      activePrefixes: [
+        "/calendario-editorial",
+      ],
+    },
+
+    {
+      name:
+        t(locale, "nav.readyToPost"),
+      icon:
+        "ready",
+      path:
+        "/pronto-para-postar",
+      permission:
+        "social.manage",
+      requiredFeature:
+        "socialPosting",
+      activePrefixes: [
+        "/pronto-para-postar",
+      ],
+    },
+
+    {
+      name:
+        t(locale, "nav.design"),
+      icon:
+        "design",
+      path:
+        "/design",
+      permission:
+        "design.view",
+      groupStart:
+        true,
+      activePrefixes: [
+        "/design",
       ],
     },
 
@@ -143,20 +191,6 @@ export async function AppSidebar() {
 
     {
       name:
-        t(locale, "nav.design"),
-      icon:
-        "design",
-      path:
-        "/design",
-      permission:
-        "design.view",
-      activePrefixes: [
-        "/design",
-      ],
-    },
-
-    {
-      name:
         t(locale, "nav.crm"),
       icon:
         "crm",
@@ -166,6 +200,8 @@ export async function AppSidebar() {
         "crm.view",
       requiredFeature:
         "crm",
+      groupStart:
+        true,
       activePrefixes: [
         "/crm",
       ],
@@ -234,6 +270,8 @@ export async function AppSidebar() {
               item.icon,
             activePrefixes:
               item.activePrefixes,
+            groupStart:
+              item.groupStart,
           };
         }
       );
@@ -247,132 +285,158 @@ export async function AppSidebar() {
 
 
   return (
-    <aside
-      className="ap-sidebar ap-sidebar-v2"
+    <AppDockFrame
+      expandLabel={t(locale, "nav.expandMenu")}
+      collapseLabel={t(locale, "nav.collapseMenu")}
     >
-      <div
-        className="ap-sidebar-brand"
+      <Link
+        href="/operacao"
+        className="ap-dock-brand"
+        aria-label="AprovUp"
       >
-        <div className="mx-auto flex w-[178px] items-center justify-center px-2 py-3">
-          <img
-            src="/brand/aprovup-logo-sidebar.png"
-            alt="AprovUp"
-            className="block h-auto w-full object-contain"
-          />
-        </div>
-      </div>
+        <img
+          src="/brand/aprovup-mark.png"
+          alt=""
+          className="ap-dock-brand-mark"
+        />
+
+        <span className="ap-dock-label ap-dock-brand-name">
+          AprovUp
+        </span>
+      </Link>
 
 
-      <div className="ap-sidebar-body">
-        <p className="ap-sidebar-section-label">
-          {t(locale, "nav.workspace")}
-        </p>
-
+      <div className="ap-dock-body">
         <AppSidebarNav
           items={items}
         />
+
         {(["DIRECTOR", "SOCIAL_MEDIA"].includes(user.role) && hasPermission(user, "social.view")) ? (
-          <Link href="/social-media/diretoria" className="ap-sidebar-nav-link" title="Abrir Conferência">
-            <span className="flex min-w-0 items-center gap-3">
-              <span className="ap-sidebar-nav-icon"><ShieldCheck size={17} /></span>
-              <span className="truncate">Conferência</span>
-            </span>
-          </Link>
+          <div className="ap-dock-item">
+            <Link href="/social-media/diretoria" className="ap-dock-link" aria-label="Conferência">
+              <span className="ap-dock-icon"><ShieldCheck size={19} strokeWidth={1.8} /></span>
+              <span className="ap-dock-label">Conferência</span>
+            </Link>
+          </div>
         ) : null}
       </div>
 
 
-      <div className="ap-sidebar-footer">
-        {canManageSettings ? (
-          <>
-            <Link
-              href="/configuracoes/equipe"
-              className="ap-sidebar-footer-link"
-            >
-              <Settings size={16} />
-              <span>
-                {t(locale, "nav.teamAccess")}
-              </span>
-            </Link>
-
-            <Link
-              href="/configuracoes/integracoes"
-              className="ap-sidebar-footer-link"
-            >
-              <CalendarDays size={16} />
-              <span>
-                {t(locale, "nav.integrations")}
-              </span>
-            </Link>
-
-            <Link
-              href="/configuracoes/relatorios"
-              className="ap-sidebar-footer-link"
-            >
-              <FileText size={16} />
-              <span>
-                {t(locale, "nav.reportTemplates")}
-              </span>
-            </Link>
-
-            <Link
-              href="/configuracoes/calendario-editorial"
-              className="ap-sidebar-footer-link"
-            >
-              <CalendarDays size={16} />
-              <span>
-                {t(locale, "nav.calendarTemplates")}
-              </span>
-            </Link>
-          </>
-        ) : null}
-
-
-        <Link
-          href="/minha-assinatura"
-          className="ap-sidebar-footer-link"
+      <details className="ap-dock-more">
+        <summary
+          className="ap-dock-link"
+          aria-label={t(locale, "nav.settings")}
         >
-          <CreditCard size={16} />
-          <span>
-            {t(locale, "nav.subscription")}
+          <span className="ap-dock-icon">
+            <Settings
+              size={19}
+              strokeWidth={1.8}
+            />
           </span>
-        </Link>
 
-
-        <Link
-          href="/ajuda"
-          className="ap-sidebar-footer-link"
-        >
-          <Headphones size={16} />
-          <span>
-            {t(locale, "nav.help")}
+          <span className="ap-dock-label">
+            {t(locale, "nav.settings")}
           </span>
-        </Link>
+        </summary>
 
 
-        {isSaasAdmin ? (
+        <div className="ap-dock-menu">
+          <p className="ap-dock-menu-title">
+            {t(locale, "nav.settings")}
+          </p>
+
           <Link
-            href="/central"
-            className="ap-sidebar-footer-link"
+            href="/configuracoes/aparencia"
+            className="ap-dock-menu-link"
           >
-            <ShieldCheck size={16} />
+            <Palette size={16} />
             <span>
-              {t(locale, "nav.admin")}
+              {t(locale, "nav.appearance")}
             </span>
           </Link>
-        ) : null}
 
+          {canManageSettings ? (
+            <>
+              <Link
+                href="/configuracoes/equipe"
+                className="ap-dock-menu-link"
+              >
+                <Users size={16} />
+                <span>
+                  {t(locale, "nav.teamAccess")}
+                </span>
+              </Link>
 
-        <div className="ap-sidebar-product">
-          <span>
-            AprovUp
-          </span>
-          <span className="ap-sidebar-product-dot" />
-          <span>
-            {t(locale, "nav.operation")}
-          </span>
+              <Link
+                href="/configuracoes/integracoes"
+                className="ap-dock-menu-link"
+              >
+                <CalendarDays size={16} />
+                <span>
+                  {t(locale, "nav.integrations")}
+                </span>
+              </Link>
+
+              <Link
+                href="/configuracoes/relatorios"
+                className="ap-dock-menu-link"
+              >
+                <FileText size={16} />
+                <span>
+                  {t(locale, "nav.reportTemplates")}
+                </span>
+              </Link>
+
+              <Link
+                href="/configuracoes/calendario-editorial"
+                className="ap-dock-menu-link"
+              >
+                <CalendarDays size={16} />
+                <span>
+                  {t(locale, "nav.calendarTemplates")}
+                </span>
+              </Link>
+            </>
+          ) : null}
+
+          <span
+            className="ap-dock-menu-separator"
+            aria-hidden="true"
+          />
+
+          <Link
+            href="/minha-assinatura"
+            className="ap-dock-menu-link"
+          >
+            <CreditCard size={16} />
+            <span>
+              {t(locale, "nav.subscription")}
+            </span>
+          </Link>
+
+          <Link
+            href="/ajuda"
+            className="ap-dock-menu-link"
+          >
+            <Headphones size={16} />
+            <span>
+              {t(locale, "nav.help")}
+            </span>
+          </Link>
+
+          {isSaasAdmin ? (
+            <Link
+              href="/central"
+              className="ap-dock-menu-link"
+            >
+              <ShieldCheck size={16} />
+              <span>
+                {t(locale, "nav.admin")}
+              </span>
+            </Link>
+          ) : null}
         </div>
-      </div>
-    </aside>
+      </details>
+    </AppDockFrame>
   );
 }

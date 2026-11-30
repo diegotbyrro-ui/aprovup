@@ -77,8 +77,25 @@ export async function AppHeader() {
     });
 
 
+  const agency =
+    await prisma.agency.findUnique({
+      where: {
+        id:
+          agencyId,
+      },
+      select: {
+        name:
+          true,
+      },
+    });
+
+
   return (
     <AppHeaderClient
+      agencyName={
+        agency?.name ??
+        null
+      }
       locale={
         locale
       }

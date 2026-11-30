@@ -7,9 +7,11 @@ import {
   Bot,
   BrainCircuit,
   BriefcaseBusiness,
+  CalendarDays,
   LayoutDashboard,
   Lock,
   PenTool,
+  Send,
   WalletCards,
   Users,
   Video,
@@ -26,12 +28,16 @@ export type AppSidebarNavItem = {
     | "dashboard"
     | "secretary"
     | "social"
+    | "calendar"
+    | "ready"
     | "filmmaker"
     | "design"
     | "crm"
     | "finance"
     | "mindmap";
   activePrefixes: string[];
+  badge?: string;
+  groupStart?: boolean;
 };
 
 
@@ -42,6 +48,8 @@ const iconMap: Record<
   dashboard: LayoutDashboard,
   secretary: Bot,
   social: Users,
+  calendar: CalendarDays,
+  ready: Send,
   filmmaker: Video,
   design: PenTool,
   crm: BriefcaseBusiness,
@@ -77,7 +85,7 @@ export function AppSidebarNav({
     usePathname();
 
   return (
-    <nav className="flex flex-col gap-1">
+    <nav className="ap-dock-nav">
       {items.map((item) => {
         const Icon =
           iconMap[item.icon];
@@ -89,43 +97,63 @@ export function AppSidebarNav({
           );
 
         return (
-          <Link
-            href={item.href}
+          <div
             key={item.name}
-            aria-current={
-              active
-                ? "page"
-                : undefined
-            }
-            className={[
-              "ap-sidebar-nav-link",
-              active
-                ? "ap-sidebar-nav-link-active"
-                : "",
-              item.blocked
-                ? "ap-sidebar-nav-link-blocked"
-                : "",
-            ].join(" ")}
+            className="ap-dock-item"
           >
-            <span className="flex min-w-0 items-center gap-3">
-              <span className="ap-sidebar-nav-icon">
-                <Icon size={17} />
+            {item.groupStart ? (
+              <span
+                className="ap-dock-separator"
+                aria-hidden="true"
+              />
+            ) : null}
+
+            <Link
+              href={item.href}
+              aria-current={
+                active
+                  ? "page"
+                  : undefined
+              }
+              aria-label={item.name}
+              className={[
+                "ap-dock-link",
+                active
+                  ? "is-active"
+                  : "",
+                item.blocked
+                  ? "is-blocked"
+                  : "",
+              ].join(" ")}
+            >
+              <span className="ap-dock-icon">
+                <Icon
+                  size={19}
+                  strokeWidth={1.8}
+                />
               </span>
 
-              <span className="truncate">
+              <span className="ap-dock-label">
                 {item.name}
               </span>
-            </span>
 
-            {item.blocked ? (
-              <span
-                className="ap-sidebar-lock"
-                title="Recurso indisponível no plano atual"
-              >
-                <Lock size={12} />
-              </span>
-            ) : null}
-          </Link>
+              {item.blocked ? (
+                <span
+                  className="ap-dock-lock"
+                  title="Recurso indisponível no plano atual"
+                >
+                  <Lock size={11} />
+                </span>
+              ) : null}
+
+              {item.badge &&
+              !item.blocked ? (
+                <span className="ap-dock-badge">
+                  {item.badge}
+                </span>
+              ) : null}
+            </Link>
+          </div>
         );
       })}
     </nav>

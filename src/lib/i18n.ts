@@ -36,6 +36,12 @@ const messages = {
       help: "Central de ajuda",
       admin: "Central administrativa",
       operation: "Operação",
+      editorialCalendar: "Calendário editorial",
+      readyToPost: "Pronto para Postar",
+      settings: "Configurações",
+      appearance: "Aparência",
+      expandMenu: "Expandir menu",
+      collapseMenu: "Recolher menu",
     },
     header: {
       dashboardTitle: "Dashboard",
@@ -70,6 +76,7 @@ const messages = {
       closeMenu: "Fechar menu",
       openMenu: "Abrir menu",
       userFallback: "Usuário",
+      appearance: "Aparência",
     },
     roles: {
       DIRECTOR: "Diretor",
@@ -112,6 +119,12 @@ const messages = {
       help: "Help center",
       admin: "Admin center",
       operation: "Operations",
+      editorialCalendar: "Editorial calendar",
+      readyToPost: "Ready to post",
+      settings: "Settings",
+      appearance: "Appearance",
+      expandMenu: "Expand menu",
+      collapseMenu: "Collapse menu",
     },
     header: {
       dashboardTitle: "Dashboard",
@@ -146,6 +159,7 @@ const messages = {
       closeMenu: "Close menu",
       openMenu: "Open menu",
       userFallback: "User",
+      appearance: "Appearance",
     },
     roles: {
       DIRECTOR: "Director",
