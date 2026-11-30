@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { disconnectSocialConnectionAction } from '@/app/(dashboard)/configuracoes/integracoes/redes-sociais/actions';
+import { GoogleDataUseNotice } from '@/components/integrations/GoogleDataUseNotice';
 
 type Platform = 'YOUTUBE' | 'TIKTOK';
 
@@ -53,6 +54,7 @@ export function SocialConnectionManagement({ platform, clientId, status, account
           </form> : null}
         </div>
       </div>
+      {platform === 'YOUTUBE' ? <GoogleDataUseNotice variant="youtube" /> : null}
     </section>
   );
 }

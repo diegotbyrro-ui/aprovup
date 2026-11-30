@@ -132,9 +132,6 @@ export async function GET(
       prompt:
         "consent",
 
-      include_granted_scopes:
-        "true",
-
       state,
     }).toString();
 

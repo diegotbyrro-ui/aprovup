@@ -375,16 +375,16 @@ export async function createGoogleMeetSpace({
 
 
   /*
-   * A Liv tenta criar o espaço com os dois recursos:
+   * A Liv cria o espaço com transcrição automática.
+   * A gravação automática fica desligada: o AprovUp não baixa
+   * arquivos do Google Drive; o resumo usa apenas a transcrição
+   * da sala, lida pela API do Meet.
    *
-   * 1. gravação automática;
-   * 2. transcrição automática.
-   *
-   * Se a conta não oferecer um deles, somente esse recurso
+   * Se a conta não oferecer a transcrição automática, o recurso
    * é removido e a criação é tentada novamente.
    */
   let autoRecordingEnabled =
-    true;
+    false;
 
 
   let autoTranscriptionEnabled =
@@ -885,142 +885,21 @@ export async function listMeetRecordings({
 }
 
 
-export async function downloadMeetRecording({
-  agencyId,
-  fileId,
-}: {
+/*
+ * Download de gravacoes desativado: o AprovUp nao solicita
+ * acesso ao Google Drive (escopo drive.meet.readonly).
+ */
+export async function downloadMeetRecording(_input: {
   agencyId:
     string;
 
   fileId:
     string;
-}) {
+}): Promise<Blob> {
 
-  const auth =
-    await getGoogleCalendarAccessTokenForAgency(
-      agencyId
-    );
-
-
-  if (!auth) {
-    throw new Error(
-      'Google não está conectado para esta agência.'
-    );
-  }
-
-
-  const response =
-    await fetch(
-      'https://www.googleapis.com/drive/v3/files/' +
-      encodeURIComponent(
-        fileId
-      ) +
-      '?alt=media',
-      {
-        headers: {
-          Authorization:
-            'Bearer ' +
-            auth.accessToken,
-        },
-
-        cache:
-          'no-store',
-      }
-    );
-
-
-  if (!response.ok) {
-
-    const raw =
-      await response
-        .text()
-        .catch(
-          () => ''
-        );
-
-
-    let googleMessage =
-      raw;
-
-
-    try {
-
-      const parsed =
-        JSON.parse(
-          raw
-        ) as {
-          error?: {
-            message?:
-              string;
-          };
-        };
-
-
-      googleMessage =
-        parsed
-          .error
-          ?.message ||
-        raw;
-
-    }
-    catch {
-
-      // Mantemos o texto original.
-    }
-
-
-    if (
-      response.status ===
-        401 ||
-      response.status ===
-        403
-    ) {
-
-      throw new Error(
-        'O Google Drive ainda não autorizou a Liv a ler a gravação. ' +
-        'Ative a Google Drive API, autorize o escopo drive.meet.readonly ' +
-        'e reconecte a conta Google no AprovUp. ' +
-        (
-          googleMessage
-            ? 'Google: ' +
-              googleMessage
-            : ''
-        )
-      );
-    }
-
-
-    throw new Error(
-      'Não foi possível baixar a gravação do Google Drive. HTTP ' +
-      String(
-        response.status
-      ) +
-      (
-        googleMessage
-          ? ': ' +
-            googleMessage
-          : ''
-      )
-    );
-  }
-
-
-  const blob =
-    await response.blob();
-
-
-  if (
-    blob.size ===
-    0
-  ) {
-
-    throw new Error(
-      'O Google Drive retornou uma gravação vazia.'
-    );
-  }
-
-
-  return blob;
+  throw new Error(
+    'O AprovUp não baixa gravações do Google Drive. Use a transcrição do Google Meet.'
+  );
 }
 
 export async function listMeetTranscripts({
@@ -1300,11 +1179,11 @@ export async function getMeetParticipantDisplayName({
   );
 }
 
-export async function downloadMeetRecordingToFile({
-  agencyId,
-  fileId,
-  destinationPath,
-}: {
+/*
+ * Download de gravacoes desativado: o AprovUp nao solicita
+ * acesso ao Google Drive (escopo drive.meet.readonly).
+ */
+export async function downloadMeetRecordingToFile(_input: {
   agencyId:
     string;
 
@@ -1313,172 +1192,9 @@ export async function downloadMeetRecordingToFile({
 
   destinationPath:
     string;
-}) {
+}): Promise<number> {
 
-  const auth =
-    await getGoogleCalendarAccessTokenForAgency(
-      agencyId
-    );
-
-
-  if (!auth) {
-
-    throw new Error(
-      'Google não está conectado para esta agência.'
-    );
-  }
-
-
-  const response =
-    await fetch(
-      'https://www.googleapis.com/drive/v3/files/' +
-      encodeURIComponent(
-        fileId
-      ) +
-      '?alt=media',
-      {
-        headers: {
-          Authorization:
-            'Bearer ' +
-            auth.accessToken,
-        },
-
-        cache:
-          'no-store',
-      }
-    );
-
-
-  if (!response.ok) {
-
-    const raw =
-      await response
-        .text()
-        .catch(
-          () => ''
-        );
-
-
-    let googleMessage =
-      raw;
-
-
-    try {
-
-      const parsed =
-        JSON.parse(
-          raw
-        ) as {
-          error?: {
-            message?:
-              string;
-          };
-        };
-
-
-      googleMessage =
-        parsed
-          .error
-          ?.message ||
-        raw;
-
-    }
-    catch {
-
-      // Mantemos a resposta original.
-    }
-
-
-    if (
-      response.status ===
-        401 ||
-      response.status ===
-        403
-    ) {
-
-      throw new Error(
-        'O Google Drive não autorizou a Liv a baixar a gravação. ' +
-        (
-          googleMessage
-            ? 'Google: ' +
-              googleMessage
-            : ''
-        )
-      );
-    }
-
-
-    throw new Error(
-      'Não foi possível baixar a gravação do Google Drive. HTTP ' +
-      String(
-        response.status
-      ) +
-      (
-        googleMessage
-          ? ': ' +
-            googleMessage
-          : ''
-      )
-    );
-  }
-
-
-  if (!response.body) {
-
-    throw new Error(
-      'O Google Drive não retornou o conteúdo da gravação.'
-    );
-  }
-
-
-  const {
-    createWriteStream,
-  } =
-    await import(
-      'node:fs'
-    );
-
-
-  const {
-    stat,
-  } =
-    await import(
-      'node:fs/promises'
-    );
-
-const {
-    pipeline,
-  } =
-    await import(
-      'node:stream/promises'
-    );
-
-
-  await pipeline(
-    response.body as any,
-
-    createWriteStream(
-      destinationPath
-    )
+  throw new Error(
+    'O AprovUp não baixa gravações do Google Drive. Use a transcrição do Google Meet.'
   );
-
-
-  const fileStat =
-    await stat(
-      destinationPath
-    );
-
-
-  if (
-    fileStat.size <=
-    0
-  ) {
-
-    throw new Error(
-      'O Google Drive retornou uma gravação vazia.'
-    );
-  }
-
-
-  return fileStat.size;
 }

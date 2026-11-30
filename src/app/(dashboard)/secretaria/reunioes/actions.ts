@@ -23,10 +23,6 @@ import {
 } from '@/lib/meetingAi';
 
 import {
-  processSecretaryMeetingRecordingById,
-} from '@/lib/secretaryMeetingRecording';
-
-import {
   revalidatePath,
 } from 'next/cache';
 
@@ -355,6 +351,11 @@ export async function syncSecretaryMeetingAction(
   }
 
 
+  /*
+   * Sem transcricao do Google Meet nao ha o que resumir.
+   * O AprovUp nao baixa gravacoes do Google Drive; apenas
+   * informa o usuario e permite sincronizar novamente depois.
+   */
   const processRecordingFallback =
     async (
       reason:
@@ -362,7 +363,7 @@ export async function syncSecretaryMeetingAction(
     ) => {
 
       console.log(
-        '[LIV MEETING] Usando gravacao como fallback:',
+        '[LIV MEETING] Transcricao indisponivel:',
         {
           meetingId:
             meeting.id,
@@ -382,28 +383,13 @@ export async function syncSecretaryMeetingAction(
 
           data: {
             status:
-              'PROCESSING_RECORDING',
+              'WAITING_TRANSCRIPT',
 
             processingError:
-              null,
+              'A transcrição do Google Meet ainda não está disponível. ' +
+              'Ative a transcrição durante a reunião e sincronize novamente em alguns minutos.',
           },
         });
-
-
-      const result =
-        await processSecretaryMeetingRecordingById({
-          agencyId:
-            user.agencyId,
-
-          meetingId:
-            meeting.id,
-        });
-
-
-      console.log(
-        '[LIV MEETING] Resultado do fallback manual:',
-        result
-      );
 
 
       revalidatePath(

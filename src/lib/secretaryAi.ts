@@ -306,6 +306,10 @@ async function callOpenAi({
       model:
         config.model,
 
+      // Nao armazenar a resposta na OpenAI (pode conter dados do Google Agenda).
+      store:
+        false,
+
       reasoning: {
         effort:
           'low',

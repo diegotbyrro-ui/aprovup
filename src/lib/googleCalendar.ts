@@ -11,14 +11,26 @@ import {
 } from "@/lib/prisma";
 
 
+/*
+ * Escopos minimos para as funcionalidades existentes:
+ *
+ * - openid / email: identificar a conta conectada;
+ * - calendar.events.owned: criar, alterar e consultar eventos
+ *   somente na agenda principal (primary), que pertence ao usuario;
+ * - meetings.space.created: criar salas do Meet e ler registros
+ *   e transcricoes apenas das salas criadas pelo AprovUp;
+ * - meetings.space.settings: ativar a transcricao automatica
+ *   ao criar a sala.
+ *
+ * Nao solicitamos acesso ao Google Drive nem a reunioes
+ * que nao foram criadas pelo AprovUp.
+ */
 export const GOOGLE_CALENDAR_SCOPES = [
   "openid",
   "email",
-  "https://www.googleapis.com/auth/calendar.events",
-  "https://www.googleapis.com/auth/meetings.space.readonly",
+  "https://www.googleapis.com/auth/calendar.events.owned",
   "https://www.googleapis.com/auth/meetings.space.created",
   "https://www.googleapis.com/auth/meetings.space.settings",
-  "https://www.googleapis.com/auth/drive.meet.readonly",
 ];
 
 

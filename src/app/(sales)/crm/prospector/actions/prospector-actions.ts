@@ -507,6 +507,7 @@ export async function searchCompaniesAction(
         },
         body: JSON.stringify({
           model,
+          store: false,
           tools: [
             {
               type: "web_search",
