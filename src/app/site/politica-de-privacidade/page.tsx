@@ -130,7 +130,7 @@ export default function PoliticaDePrivacidadePage() {
                 <strong>E-mail da conta Google</strong> (openid, email): mostrar qual conta está conectada.
               </li>
               <li>
-                <strong>Eventos do Google Agenda</strong> (calendar.events.owned): criar e remarcar eventos na agenda principal quando o usuário agenda uma captação ou confirma um pedido à assistente Liv, e consultar os próximos eventos quando o usuário pergunta sobre a agenda.
+                <strong>Eventos do Google Agenda</strong> (calendar.events.owned): criar e remarcar eventos na agenda principal quando o usuário agenda uma captação ou pede à assistente Liv para criar ou remarcar um compromisso (pedidos de diretores são executados imediatamente; os dos demais perfis exigem confirmação), e consultar os próximos eventos quando o usuário pergunta sobre a agenda.
               </li>
               <li>
                 <strong>Google Meet</strong> (meetings.space.created, meetings.space.settings): criar salas do Meet, ativar a transcrição automática dessas salas e ler a transcrição e os nomes dos participantes apenas das salas criadas pelo AprovUp, para gerar o resumo da reunião.

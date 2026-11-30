@@ -43,7 +43,7 @@ function PolicySection({
 
 export const metadata = {
   title:
-    'Privacy Policy | AprovUp',
+    'Privacy Policy',
 };
 
 
@@ -127,7 +127,7 @@ export default function PrivacyPolicyPage() {
                 <strong>Google account email address</strong> (openid, email): to show which Google account is connected.
               </li>
               <li>
-                <strong>Google Calendar events</strong> (calendar.events.owned): to create and reschedule events on the primary calendar when a user schedules a production shoot or confirms a request to the Liv assistant, and to read upcoming events when the user asks about the agenda.
+                <strong>Google Calendar events</strong> (calendar.events.owned): to create and reschedule events on the primary calendar when a user schedules a production shoot or asks the Liv assistant to create or reschedule an appointment (requests from agency directors run immediately; other roles must confirm), and to read upcoming events when the user asks about the agenda.
               </li>
               <li>
                 <strong>Google Meet</strong> (meetings.space.created, meetings.space.settings): to create Google Meet rooms, turn on automatic transcription for them, and read the transcript and participant names only of rooms created by AprovUp, in order to produce a meeting summary.
