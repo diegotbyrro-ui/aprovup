@@ -16,7 +16,7 @@ const copy = {
       'Como o AprovUp usa os dados do Google',
 
     calendar:
-      'Ao conectar, o AprovUp poderá criar, remarcar e consultar eventos da agenda principal e criar salas do Google Meet com transcrição automática, lendo apenas as transcrições das salas que ele mesmo criou. Quando você pergunta à Liv sobre a agenda ou sincroniza uma reunião, os eventos ou a transcrição são enviados à OpenAI para gerar a resposta ou o resumo. Esses dados não são usados para treinar modelos de IA.',
+      'Ao conectar, o AprovUp poderá criar, remarcar e consultar eventos da agenda principal do Google Agenda. Quando você pergunta à Liv sobre a agenda ou pede para criar ou remarcar um compromisso, os dados dos eventos relacionados são enviados à OpenAI para gerar a resposta. Esses dados não são usados para treinar modelos de IA.',
 
     youtube:
       'Ao conectar, o AprovUp poderá identificar o canal, enviar os vídeos que você aprovar e exibir as métricas do YouTube Analytics. Nenhum dado do YouTube é enviado a serviços de inteligência artificial. Ao conectar, você concorda com os Termos de Serviço do YouTube.',
@@ -33,7 +33,7 @@ const copy = {
       'How AprovUp uses Google data',
 
     calendar:
-      'When you connect, AprovUp can create, reschedule and read events on your primary calendar, and create Google Meet rooms with automatic transcription, reading only the transcripts of rooms it created. When you ask Liv about your agenda or sync a meeting, the events or the transcript are sent to OpenAI to generate the answer or the summary. This data is not used to train AI models.',
+      'When you connect, AprovUp can create, reschedule and read events on your primary Google Calendar. When you ask Liv about your agenda or ask it to create or reschedule an appointment, the related event details are sent to OpenAI to generate the answer. This data is not used to train AI models.',
 
     youtube:
       'When you connect, AprovUp can identify the channel, upload the videos you approve and show YouTube Analytics metrics. No YouTube data is sent to AI services. By connecting, you agree to the YouTube Terms of Service.',

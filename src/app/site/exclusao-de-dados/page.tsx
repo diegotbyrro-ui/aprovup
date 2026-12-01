@@ -30,7 +30,7 @@ export default function ExclusaoDeDadosPage() {
 
 
         <p className="mt-6 text-lg leading-relaxed text-slate-600">
-          Esta página explica como solicitar a exclusão de informações mantidas pelo AprovUp, inclusive dados provenientes de integrações com produtos da Meta (Facebook e Instagram) e do Google (Google Agenda, Google Meet e YouTube).
+          Esta página explica como solicitar a exclusão de informações mantidas pelo AprovUp, inclusive dados provenientes de integrações com produtos da Meta (Facebook e Instagram) e do Google (Google Agenda e YouTube).
         </p>
 
 
@@ -60,11 +60,11 @@ export default function ExclusaoDeDadosPage() {
             </h2>
 
             <p className="mt-3">
-              Quando o Google Agenda, o Google Meet ou o YouTube são conectados, o AprovUp armazena o e-mail da conta conectada, tokens de acesso criptografados, transcrições e resumos das reuniões criadas pelo AprovUp e os registros das publicações feitas no YouTube.
+              Quando o Google Agenda ou o YouTube são conectados, o AprovUp armazena o e-mail da conta conectada, tokens de acesso criptografados e os registros das publicações feitas no YouTube. Transcrições e resumos de reuniões gerados antes da remoção da integração com o Google Meet continuam guardados e podem ser excluídos por solicitação.
             </p>
 
             <p className="mt-3">
-              Ao clicar em Desconectar (Configurações › Integrações ou página do YouTube do cliente), o AprovUp revoga a autorização junto ao Google e apaga o token armazenado. Transcrições e resumos podem ser apagados excluindo a reunião em Secretária IA › Reuniões. O acesso também pode ser removido em
+              Ao clicar em Desconectar (Configurações › Integrações ou página do YouTube do cliente), o AprovUp revoga a autorização junto ao Google e apaga o token armazenado. O acesso também pode ser removido em
               {' '}
               <a href="https://myaccount.google.com/permissions" className="text-[#7554F7] underline">myaccount.google.com/permissions</a>
               .
