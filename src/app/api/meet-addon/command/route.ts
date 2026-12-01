@@ -13,7 +13,7 @@ import {
 
 import {
   extractGoogleMeetCode,
-} from '@/lib/googleMeet';
+} from '@/lib/meetCode';
 
 import {
   readMeetAddonBearerToken,
@@ -198,49 +198,24 @@ export async function POST(
     }
 
 
-    const meeting =
-      await prisma
-        .secretaryMeeting
-        .findFirst({
-          where: {
-            agencyId:
-              claims.agencyId,
+    /*
+     * O painel da Liv funciona em qualquer reunião do Meet.
+     * O código da reunião vem do SDK de add-ons do Meet e é
+     * usado apenas para separar as conversas; o AprovUp não
+     * consulta a API do Google Meet.
+     */
+    const meeting = {
+      id:
+        'meet:' +
+        meetingCode,
 
-            googleMeetCode:
-              meetingCode,
-          },
+      title:
+        'Google Meet ' +
+        meetingCode,
 
-          select: {
-            id:
-              true,
-
-            title:
-              true,
-
-            googleMeetCode:
-              true,
-          },
-        });
-
-
-    if (
-      !meeting
-    ) {
-
-      return NextResponse.json(
-        {
-          ok:
-            false,
-
-          message:
-            'Esta reunião não foi criada pelo AprovUp.',
-        },
-        {
-          status:
-            404,
-        }
-      );
-    }
+      googleMeetCode:
+        meetingCode,
+    };
 
 
     let thread =
@@ -311,9 +286,6 @@ export async function POST(
           metadata: {
             source:
               'GOOGLE_MEET_ADDON',
-
-            meetingId:
-              meeting.id,
 
             meetingCode,
           },

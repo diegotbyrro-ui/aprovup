@@ -97,14 +97,9 @@ export async function AppSidebar() {
       icon:
         "secretary",
       path:
-        hasPermission(
-          user,
-          "settings.manage"
-        )
-          ? "/secretaria"
-          : "/secretaria/reunioes",
+        "/secretaria",
       permission:
-        "secretary.use",
+        "settings.manage",
       activePrefixes: [
         "/secretaria",
       ],

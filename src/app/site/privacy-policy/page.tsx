@@ -113,7 +113,7 @@ export default function PrivacyPolicyPage() {
           </PolicySection>
 
 
-          <PolicySection title="4. Google integration (Google Calendar, Google Meet and YouTube)">
+          <PolicySection title="4. Google integration (Google Calendar and YouTube)">
             <p>
               AprovUp accesses Google services only when an authorized user of the agency chooses to connect them. Authentication happens on Google&apos;s official pages; AprovUp never receives the Google account password.
             </p>
@@ -128,9 +128,6 @@ export default function PrivacyPolicyPage() {
               </li>
               <li>
                 <strong>Google Calendar events</strong> (calendar.events.owned): to create and reschedule events on the primary calendar when a user schedules a production shoot or asks the Liv assistant to create or reschedule an appointment (requests from agency directors run immediately; other roles must confirm), and to read upcoming events when the user asks about the agenda.
-              </li>
-              <li>
-                <strong>Google Meet</strong> (meetings.space.created, meetings.space.settings): to create Google Meet rooms, turn on automatic transcription for them, and read the transcript and participant names only of rooms created by AprovUp, in order to produce a meeting summary.
               </li>
               <li>
                 <strong>YouTube</strong> (youtube.readonly, youtube.upload, yt-analytics.readonly): to identify the authorized channel, upload approved videos with the title, description and privacy chosen by the user, and display channel analytics.
@@ -148,24 +145,15 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <p>
-              <strong>Storage:</strong> Google access tokens are encrypted (AES-256-GCM) and tied to the agency. Meeting transcripts and summaries are stored in the agency&apos;s account until the meeting is deleted in AprovUp. Conversations with Liv, which may include details of calendar events the user asked about, are kept in the agency&apos;s account while it is active and can be deleted on request. YouTube analytics are fetched when the dashboard is opened and are not stored. AprovUp does not download files from Google Drive.
+              <strong>Storage:</strong> Google access tokens are encrypted (AES-256-GCM) and tied to the agency. Conversations with Liv, which may include details of calendar events the user asked about, are kept in the agency&apos;s account while it is active and can be deleted on request. YouTube analytics are fetched when the dashboard is opened and are not stored. AprovUp does not access the Google Meet API or Google Drive. Meeting transcripts and summaries created before the Google Meet integration was removed remain in the agency&apos;s account and can be deleted on request.
             </p>
           </PolicySection>
 
 
           <PolicySection title="5. Artificial intelligence">
             <p>
-              AprovUp uses the OpenAI API as its artificial intelligence provider. Google data is sent to OpenAI only when the user requests one of these features:
+              AprovUp uses the OpenAI API as its artificial intelligence provider. Google data is sent to OpenAI only when the user asks Liv about the agenda or asks Liv to create or reschedule an appointment: the related event details (title, description, location and times) are sent to generate the answer.
             </p>
-
-            <ul className="list-disc space-y-2 pl-6">
-              <li>
-                when the user asks Liv about the agenda, or asks Liv to create or reschedule an appointment, the related event details (title, description, location and times) are sent to generate the answer;
-              </li>
-              <li>
-                when the user syncs a meeting, its Google Meet transcript is sent to generate a summary with decisions, open items and action items.
-              </li>
-            </ul>
 
             <p>
               No YouTube data is sent to AI services. AprovUp does not use Google user data to develop, improve or train generalized artificial intelligence or machine learning models. Requests to OpenAI are made with response storage turned off and, under OpenAI&apos;s API data policy, data sent through the API is not used to train OpenAI models.
@@ -200,7 +188,7 @@ export default function PrivacyPolicyPage() {
 
           <PolicySection title="9. Revoking access, retention and deletion">
             <p>
-              Users can disconnect Google at any time with the Disconnect button in Settings › Integrations (Google Calendar and Meet) or on the client&apos;s YouTube page. AprovUp revokes the authorization with Google and deletes the stored token. Access can also be removed at
+              Users can disconnect Google at any time with the Disconnect button in Settings › Integrations (Google Calendar) or on the client&apos;s YouTube page. AprovUp revokes the authorization with Google and deletes the stored token. Access can also be removed at
               {' '}
               <a href="https://myaccount.google.com/permissions" className="text-[#7554F7] underline">myaccount.google.com/permissions</a>
               .
